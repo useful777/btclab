@@ -27,3 +27,4 @@ Delta Exchange India वरील BTC ऑप्शन्ससाठी एक�
 | `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png` | फोनवर "Install app" / Home screen वर ॲपसारखं बसवण्यासाठी |
 | `.nojekyll` | GitHub Pages ला फाइल जशी आहे तशी द्यायला सांगते |
 | `.gitignore` | चुकून Key फाइल्स टाकल्या जाऊ नयेत |
+v
