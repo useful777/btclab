@@ -300,6 +300,18 @@ body.cockon{overflow:hidden}
   <div id="evoBox"></div>
 </section>
 
+<!-- ============ BREAK LEVELS ============ -->
+<section id="v-brk" class="view" style="display:none">
+  <div class="card">
+    <div class="note" style="margin-top:0" data-i="brkIntro"></div>
+    <label class="mt" data-i="brkOtmL"></label><input id="brkOtm" type="number" step="0.5" min="0.5" max="15" value="3">
+    <label class="mt" data-i="brkHL"></label><select id="brkH"><option value="2">2</option><option value="6" selected>6</option><option value="12">12</option><option value="24">24</option><option value="48">48</option></select>
+    <button class="pri full mt" id="brkGo" data-i="brkGo"></button>
+  </div>
+  <div id="brkOut"></div>
+  <div id="brkChain"></div>
+</section>
+
 <!-- ============ RUIN ============ -->
 <section id="v-ruin" class="view" style="display:none">
   <div class="card">
@@ -794,6 +806,7 @@ body.cockon{overflow:hidden}
   <button class="nv" data-t="cdl"><svg viewBox="0 0 24 24"><path d="M7 4v3M7 17v3M17 8v3M17 20v0"/><rect x="5" y="7" width="4" height="10" rx="1"/><rect x="15" y="11" width="4" height="7" rx="1"/></svg><span class="nl"><b data-i="nCdl"></b><small data-i="nCdlD"></small></span></button>
   <button class="nv" data-t="otm"><svg viewBox="0 0 24 24"><path d="M3 5c4 0 6 2 9 8s6 7 9 7"/><path d="M3 20h18"/></svg><span class="nl"><b data-i="nOtm"></b><small data-i="nOtmD"></small></span></button>
   <button class="nv" data-t="risk"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span class="nl"><b data-i="nRisk"></b><small data-i="nRiskD"></small></span></button>
+  <button class="nv" data-t="brk"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><path d="M12 7v10M9 10l3-3 3 3M9 14l3 3 3-3"/></svg><span class="nl"><b data-i="nBrk"></b><small data-i="nBrkD"></small></span></button>
   <button class="nv" data-t="ruin"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg><span class="nl"><b data-i="nRuin"></b><small data-i="nRuinD"></small></span></button>
   <div class="grp" data-i="gLab"></div>
   <button class="nv" data-t="proof"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/><path d="M3 8l5-4 5 3 7-5"/></svg><span class="nl"><b data-i="nProof"></b><small data-i="nProofD"></small></span></button>
@@ -1834,9 +1847,55 @@ Object.assign(I18N.en, {
   acH:'How accurate the forecasts were', acNone:'Not enough results yet. Keep the app open a few hours a day.', acRow:'{tf}: {n} results · average error {mae} ({maep}% of price) · inside range {hit}% · bias {bias}%', acFactor:'Automatic correction factor: ×{f}', acFactorNo:'At least 15 results are needed for a correction.',
   acWide:'⚠ The range is too wide (over 80% fall inside). Forecasts are too cautious.', acNarrow:'⚠ The range is too narrow (under 50% fall inside). Real moves are bigger than forecast. IV is too low.', acOk:'✅ The range is about right (inside about two thirds of the time).'
 });
+Object.assign(I18N.mr, {
+  atH:'🔧 ऑटो-लर्नर: तोट्यातले बॉट्स स्वतः सुधारतात', atNote:'जो बॉट तोट्यात जातो त्याला ॲप स्वतः नवा नियम शोधायला लावतं (OTM, Sell2, SL, होल्ड, बाजू, बॉडी). नवा नियम फक्त तेव्हाच स्वीकारला जातो जेव्हा तो सराव आणि परीक्षा दोन्हीत नफ्यात असतो आणि जुन्यापेक्षा स्पष्ट चांगला असतो. एका बॉटला दिवसाला कमाल 3 वेळा, आणि प्रत्येक बदलामध्ये किमान 30 मिनिटं अंतर. सुधारलेल्या बॉटच्या नावापुढे 🔧 येतो.',
+  atOn:'ऑटो-लर्नर चालू', atRunBtn:'तोट्यातले बॉट्स आता सुधारा', atBusy:'सुधारतंय…', atLosers:'आत्ता तोट्यात: {n} बॉट्स', atLogH:'आत्तापर्यंतचे बदल', atNone:'अजून कोणताही बॉट बदलला नाही', atLogRow:'{b}: {d} (गुणांक {a} → {c})', atNoGain:'काही बॉट्ससाठी स्पष्ट सुधारणा सापडली नाही, म्हणून त्यांचा नियम तसाच ठेवला.', atWarn:'⚠ हे जुन्या डेटावर सुधारणा आहे, नफ्याची हमी नाही. सुधारलेल्या बॉटचा इतिहास फक्त परीक्षेचा भाग (नवा 30%) दाखवतो.', atBadge:'🔧 सुधारलेला · पिढी {g}'
+});
+Object.assign(I18N.en, {
+  atH:'🔧 Auto-learner: losing bots fix themselves', atNote:'When a bot is losing, the app makes it search for a new rule (OTM, Sell2, SL, hold, side, body). The new rule is accepted only if it makes a profit in both practice and exam and is clearly better than the old one. At most 3 changes per bot per day, at least 30 minutes between changes. Improved bots get a 🔧 next to the name.',
+  atOn:'Auto-learner on', atRunBtn:'Fix losing bots now', atBusy:'Improving…', atLosers:'Losing right now: {n} bots', atLogH:'Changes so far', atNone:'No bot has changed yet', atLogRow:'{b}: {d} (score {a} → {c})', atNoGain:'For some bots no clear improvement was found, so their rule stayed the same.', atWarn:'⚠ This improves the rule on old data and is no guarantee of profit. An improved bot\'s history shows only the exam part (newer 30%).', atBadge:'🔧 Improved · generation {g}'
+});
+Object.assign(I18N.mr, {
+  bgH:'☁️ बॅकग्राउंड बॉट्स (ॲप बंद असतानाही)', bgOk:'GitHub सर्व्हरवर बॉट्स चालू आहेत. शेवटचं अपडेट {m} मिनिटांपूर्वी · पेपर ट्रेड्स {n} (पूर्ण {s}) · सुधारलेले बॉट्स {u} · 5m पिढी {g5} · 15m पिढी {g15}', bgNone:'सर्व्हरचा निकाल अजून मिळाला नाही. (GitHub वर ॲप उघडलं तरच दिसतं, आणि Actions चालू असावं लागतं.)', bgBad:'सर्व्हरवरून Delta चा डेटा मिळाला नाही (GitHub सर्व्हरवर Delta ब्लॉक असू शकतं). आत्ता फक्त ॲप उघडं असतानाच बॉट्स चालतात.', bgOld:'सर्व्हरचं शेवटचं अपडेट {m} मिनिटांपूर्वीचं आहे, म्हणजे वेळापत्रक थांबलं असू शकतं. GitHub → Actions तपासा.'
+});
+Object.assign(I18N.en, {
+  bgH:'☁️ Background bots (even when the app is closed)', bgOk:'Bots are running on the GitHub server. Last update {m} min ago · paper trades {n} ({s} settled) · improved bots {u} · 5m generation {g5} · 15m generation {g15}', bgNone:'No server result yet. (Only shown when the app is opened from GitHub and Actions is enabled.)', bgBad:'The server could not get Delta data (Delta may block GitHub servers). For now bots run only while the app is open.', bgOld:'The last server update was {m} min ago, so the schedule may have stopped. Check GitHub → Actions.'
+});
+Object.assign(I18N.mr, {
+  nBrk:'ब्रेक लेव्हल', nBrkD:'कॅन्डलचा हाय/लो तोडायला BTC किती हलावा लागेल', brkIntro:'प्रत्येक वेळेच्या शेवटच्या बंद कॅन्डलसाठी: लाल असेल तर त्याचा हाय तोडायला BTC किती वर जावा लागेल, आणि हिरवी असेल तर त्याचा लो तोडायला किती खाली. तसंच ऑप्शनच्या कॅन्डलचा हाय (तुमचा SL) लागायला BTC कुठे पोहोचावा लागेल.', brkOtmL:'ऑप्शन किती % OTM (विक्रीसाठी)', brkGo:'आत्ता रिफ्रेश करा', brkLoad:'लोड होत आहे…', brkErr:'डेटा मिळाला नाही, थोड्या वेळाने पुन्हा बघा.',
+  brkRed:'🔴 लाल कॅन्डल', brkGreen:'🟢 हिरवी कॅन्डल', brkClosed:'बंद झाली: {t}', brkOhlc:'O {o} · H {h} · L {l} · C {c}', brkNow:'BTC आत्ता: {s}',
+  brkHiRow:'हाय तोडायला BTC वर: {lvl}', brkLoRow:'लो तोडायला BTC खाली: {lvl}', brkDist:'{sg}{pct}% ({sg}${d})', brkDone:'आधीच तुटला आहे ({pct}% पलीकडे)',
+  brkOptH:'ऑप्शन ({sym}) · कॅन्डल हाय (SL) {hi} · आत्ता {mk}', brkOptSl:'SL लागायला BTC: {lvl}', brkOptDone:'ऑप्शन आधीच SL च्या वर आहे', brkNoOpt:'या वेळेसाठी ऑप्शन कॅन्डल मिळाली नाही.',
+  brkNote:'⚠ ऑप्शनचा आकडा अंदाजे आहे: सध्याची IV स्थिर धरून मोजला आहे. वेळ गेल्यावर ऑप्शन स्वस्त होतो, म्हणजे प्रत्यक्षात BTC ला थोडं जास्त हलावं लागेल. हिरव्या कॅन्डलसाठी ऑप्शनचा भाग PUT विक्रीचा आहे.'
+});
+Object.assign(I18N.en, {
+  nBrk:'Break levels', nBrkD:'How far BTC must move to break a candle high/low', brkIntro:'For the last closed candle of each timeframe: if red, how far BTC must rise to break its high; if green, how far it must fall to break its low. Also where BTC must be for the option candle high (your SL) to be hit.', brkOtmL:'Option % OTM (for selling)', brkGo:'Refresh now', brkLoad:'Loading…', brkErr:'No data, try again shortly.',
+  brkRed:'🔴 Red candle', brkGreen:'🟢 Green candle', brkClosed:'Closed: {t}', brkOhlc:'O {o} · H {h} · L {l} · C {c}', brkNow:'BTC now: {s}',
+  brkHiRow:'BTC up to break the high: {lvl}', brkLoRow:'BTC down to break the low: {lvl}', brkDist:'{sg}{pct}% ({sg}${d})', brkDone:'Already broken ({pct}% beyond)',
+  brkOptH:'Option ({sym}) · candle high (SL) {hi} · now {mk}', brkOptSl:'BTC level where SL is hit: {lvl}', brkOptDone:'Option is already above the SL', brkNoOpt:'No option candle for this timeframe.',
+  brkNote:'⚠ The option figure is an estimate: it holds today\'s IV constant. The option loses value with time, so in reality BTC must move a bit more. For green candles the option part is a PUT sale.'
+});
+Object.assign(I18N.mr, {
+  brcH:'ऑप्शन चेन (तुम्ही निवडा)', brcEx:'एक्स्पायरी', brcTf:'कॅन्डल वेळ', brcSd:'बाजू', brcAuto:'आपोआप (कॅन्डलच्या रंगावरून)', brcCall:'CALL', brcPut:'PUT', brcN:'किती स्ट्राईक्स', brcRefresh:'चेन लोड करा',
+  brcInfo:'{tf} कॅन्डल ({col}) · {sd} चेन · एक्स्पायरी {ex}', brcCStrike:'स्ट्राईक', brcCOtm:'OTM', brcCMark:'आत्ता', brcCHi:'कॅन्डल हाय (SL)', brcCLvl:'SL ला BTC', brcNone:'चेन मिळाली नाही.', brcLoad:'चेन लोड होत आहे…', brcAlready:'आधीच', brcTap:'प्रत्येक ओळीत तो स्ट्राईक SL म्हणून वापरल्यास ऑप्शन कॅन्डलचा हाय आणि तो लागायला BTC कुठे असावा लागेल ते दिसतं.'
+});
+Object.assign(I18N.en, {
+  brcH:'Option chain (you choose)', brcEx:'Expiry', brcTf:'Candle timeframe', brcSd:'Side', brcAuto:'Auto (from candle colour)', brcCall:'CALL', brcPut:'PUT', brcN:'How many strikes', brcRefresh:'Load chain',
+  brcInfo:'{tf} candle ({col}) · {sd} chain · expiry {ex}', brcCStrike:'Strike', brcCOtm:'OTM', brcCMark:'Now', brcCHi:'Candle high (SL)', brcCLvl:'BTC at SL', brcNone:'No chain found.', brcLoad:'Loading chain…', brcAlready:'already', brcTap:'Each row shows the option candle high you would use as SL and the BTC level that triggers it.'
+});
+Object.assign(I18N.mr, {
+  brkHL:'किती तासांत? (शक्यता मोजण्यासाठी)', brkHopt:'{h} तास', brkPH:'पुढच्या {h} तासांत शक्यता', brkProbHi:'हाय तुटण्याची शक्यता', brkProbLo:'लो तुटण्याची शक्यता', brkProbSl:'ऑप्शन SL लागण्याची शक्यता',
+  brkProbRow:'{lbl}: मॉडेल <b>{m}%</b> · इतिहास <b>{p}%</b> ({k}/{n} वेळा)', brkProbRowM:'{lbl}: मॉडेल <b>{m}%</b> (इतिहास डेटा नाही)', brcCProb:'शक्यता',
+  brkProbNote:'मॉडेल = BTC ची सध्याची अस्थिरता (IV) वापरून काढलेली अंदाजे शक्यता. इतिहास = मागच्या हजारो कॅन्डल्सपैकी तितक्याच रंगाच्या कॅन्डलनंतर BTC ने तितकंच अंतर तितक्या तासांत गाठलं तितक्या वेळा. दोन्ही फक्त अंदाज आहेत, हमी नाही.', brkCandle:'कॅन्डल'
+});
+Object.assign(I18N.en, {
+  brkHL:'Within how many hours? (for the chance)', brkHopt:'{h} hours', brkPH:'Chance within the next {h} hours', brkProbHi:'Chance the high breaks', brkProbLo:'Chance the low breaks', brkProbSl:'Chance the option SL is hit',
+  brkProbRow:'{lbl}: model <b>{m}%</b> · history <b>{p}%</b> ({k}/{n} times)', brkProbRowM:'{lbl}: model <b>{m}%</b> (no history data)', brcCProb:'Chance',
+  brkProbNote:'Model = rough chance from BTC\'s current volatility (IV). History = among thousands of past candles of the same colour, how often BTC covered the same distance within the same hours. Both are estimates, not guarantees.', brkCandle:'Candle'
+});
 
 // ---------- helpers ----------
-const VIEWS = ['today','orders','ruin','proof','payoff','arena','dash','trade','decay','cdl','risk','otm','test','journal','data'];
+const VIEWS = ['today','brk','orders','ruin','proof','payoff','arena','dash','trade','decay','cdl','risk','otm','test','journal','data'];
 S.tab = 'trade';
 const pad2 = n => String(n).padStart(2, '0');
 const clkT = ms => { const d = new Date(ms); return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`; };
@@ -1924,7 +1983,7 @@ function showTab(n){
   window.scrollTo(0, 0);
 }
 function renderActive(){
-  const pg = $('pgt'); if (pg) pg.textContent = t({today:'nToday', orders:'nOrders', ruin:'nRuin', proof:'nProof', payoff:'nPayoff', arena:'nArena', dash:'nDash', trade:'nTrade', decay:'nDecay', cdl:'nCdl', risk:'nRisk', otm:'nOtm', test:'nTest', journal:'nJournal', data:'nData'}[S.tab] || 'nTrade');
+  const pg = $('pgt'); if (pg) pg.textContent = t({today:'nToday', orders:'nOrders', ruin:'nRuin', brk:'nBrk', proof:'nProof', payoff:'nPayoff', arena:'nArena', dash:'nDash', trade:'nTrade', decay:'nDecay', cdl:'nCdl', risk:'nRisk', otm:'nOtm', test:'nTest', journal:'nJournal', data:'nData'}[S.tab] || 'nTrade');
   switch (S.tab){
     case 'decay': renderTab2(); break;
     case 'risk': renderRisk(); break;
@@ -1933,6 +1992,7 @@ function renderActive(){
     case 'today': renderToday(); break;
     case 'orders': renderOrders(); break;
     case 'ruin': renderRuin(); break;
+    case 'brk': renderBrk(); break;
     case 'proof': renderProof(); break;
     case 'payoff': rpFill(); renderPayoff(); renderReplay(); break;
     case 'arena': if (!ARN.loaded && !ARN.loading) arLoad(); renderArena(); if (typeof renderEv === 'function') renderEv(); break;
@@ -4169,7 +4229,7 @@ const ARB = (() => { const a = []; for (const tf of ['5m', '15m', '1h', '4h', '1
 const ARN = {live:lsGet('arena:live', {tr:[], seen:{}}), hist:{}, loading:false, err:false, loaded:false, busy:false, LOTS:10, H:6};
 const arUsable = b => ['1h', '4h', '1d'].includes(b.tf) && !b.evo;
 const arTf = tf => (tf === '5m' || tf === '15m') ? tf : tf.toUpperCase();
-const arLab = b => b.evo ? `🧬 ${arTf(b.tf)} · G${(typeof EVO !== 'undefined' && EVO[b.tf] ? EVO[b.tf].gen : 0)}` : `${arTf(b.tf)} · ${t(b.src === 'btc' ? 'arNmBtc' : 'arNmBoth')} · ${fmtT(t('arFarW'), {o:b.otm})}${b.pct ? ' · S2 ' + b.pct + '%' : ''}`;
+const arLab = b => b.evo ? `🧬 ${arTf(b.tf)} · G${(typeof EVO !== 'undefined' && EVO[b.tf] ? EVO[b.tf].gen : 0)}` : `${arTf(b.tf)} · ${t(b.src === 'btc' ? 'arNmBtc' : 'arNmBoth')} · ${fmtT(t('arFarW'), {o:b.otm})}${b.tuned ? ' 🔧' + b.tuned : ''}${b.pct ? ' · S2 ' + b.pct + '%' : ''}`;
 const arSave = () => { if (ARN.live.tr.length > 500) ARN.live.tr = ARN.live.tr.slice(-500); const ks = Object.keys(ARN.live.seen); if (ks.length > 800) ks.slice(0, ks.length - 800).forEach(k => delete ARN.live.seen[k]); lsSet('arena:live', ARN.live); };
 function arIv(){
   try{
@@ -4218,9 +4278,10 @@ async function arLoad(){
     for (const tf of ['5m', '15m', '1h', '4h', '1d']){
       const arr = (tf === '5m' || tf === '15m') ? await evoLoad(tf) : (await proofLoad(tf)).map(pc);
       if (arr.length < 40) continue;
-      for (const b of ARB.filter(x => x.tf === tf)) ARN.hist[b.id] = b.evo ? evoHist(b, arr, iv) : arSimHist(b, arr, iv);
+      for (const b of ARB.filter(x => x.tf === tf)) ARN.hist[b.id] = (b.evo || b.tuned) ? evoHist(b, arr, iv) : arSimHist(b, arr, iv);
     }
     try{ await evoAuto(4); }catch(e){}
+    try{ await atRun(3); }catch(e){}
     ARN.loaded = true;
   }catch(e){ ARN.err = true; }
   ARN.loading = false; renderArena();
@@ -4778,13 +4839,13 @@ try{ if (navigator.storage && navigator.storage.persist) navigator.storage.persi
 const EVO = Object.assign({'5m':null, '15m':null}, lsGet('arena:evo', {}));
 const EVC = {};
 let EVOST = {busy:false, last:0, msg:'', rnd:mulberry32((Date.now() % 1e9) | 1)};
-const GENE = {otm:[1.5, 2, 2.5, 3, 3.5, 4, 5, 6, 8], pct:[40, 50, 60, 70, 80, 90, 100], slx:[0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.4], H:[3, 4, 6, 8, 12, 16, 24], side:['any', 'red', 'green'], minB:[0, 0.02, 0.05, 0.1, 0.15], src:['btc', 'both']};
+const GENE = {otm:[1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 8], pct:[40, 50, 60, 70, 80, 90, 100], slx:[0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.4], H:[3, 4, 6, 8, 12, 16, 24], side:['any', 'red', 'green'], minB:[0, 0.02, 0.05, 0.1, 0.15], src:['btc', 'both']};
 const gKey = g => Object.keys(GENE).map(k => g[k]).join('|');
 const gPick = (k, r) => GENE[k][Math.floor(r()*GENE[k].length)];
 const gRand = r => { const g = {}; Object.keys(GENE).forEach(k => g[k] = gPick(k, r)); return g; };
 function gMutate(p, r){
   const g = Object.assign({}, p); let n = 0;
-  Object.keys(GENE).forEach(k => { if (r() < 0.35){ const L = GENE[k], i = L.indexOf(g[k]), d = (r() < 0.5 ? -1 : 1)*(r() < 0.7 ? 1 : 2); g[k] = L[Math.max(0, Math.min(L.length - 1, i + d))]; n++; } });
+  Object.keys(GENE).forEach(k => { if (r() < 0.35){ const L = GENE[k]; let i = L.indexOf(g[k]); if (i < 0 && typeof g[k] === 'number') i = L.reduce((bi, v, j) => Math.abs(v - g[k]) < Math.abs(L[bi] - g[k]) ? j : bi, 0); if (i < 0) i = 0; const d = (r() < 0.5 ? -1 : 1)*(r() < 0.7 ? 1 : 2); g[k] = L[Math.max(0, Math.min(L.length - 1, i + d))]; n++; } });
   if (!n){ const ks = Object.keys(GENE), k = ks[Math.floor(r()*ks.length)]; g[k] = gPick(k, r); }
   return g;
 }
@@ -4878,7 +4939,7 @@ function arFilters(){
 function arBotCard(r, k){
   const fx = N('fx') || 0, st = r.steady === null ? '' : `<span class="chip ${r.steady ? 'g' : 'r'}" title="${t('arSteadyTip')}">${r.steady ? '✅' : '⚠'}</span>`;
   return `<div class="card" style="margin:8px 0"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>#${k + 1} · ${arLab(r.b)}</b>${st}</div>
-<div class="mut sm" style="margin:4px 0 8px">${arDesc(r.b)}</div>
+<div class="mut sm" style="margin:4px 0 8px">${arDesc(r.b)}</div>${r.b.tuned ? `<div class="mut sm" style="margin:0 0 6px">${fmtT(t('atBadge'), {g:r.b.tuned})}</div>` : ''}
 <div class="tiles"><div class="tile"><div class="l">${t('arCNp')}</div><div class="v ${cls(r.pnl1)}">${usd(r.pnl1)}</div>${fx ? `<div class="s">₹${Math.round(r.pnl1*fx)}</div>` : ''}</div><div class="tile"><div class="l">${t('arCNw')}</div><div class="v">${r.st.win.toFixed(0)}%</div><div class="s">${r.st.n} · ${r.nl} ${t('arLive')}</div></div><div class="tile"><div class="l">${t('arCNd')}</div><div class="v ${r.ddp !== null && r.ddp > 50 ? 'neg' : ''}">${r.ddp === null ? usd(-r.dd1) : r.ddp.toFixed(0) + '%'}</div></div></div>
 ${arUsable(r.b) ? `<button class="full mt" data-aruse="${r.b.id}">${t('arUse')}</button>` : ''}</div>`;
 }
@@ -4909,7 +4970,7 @@ function arAllView(rows){
   const f = AR2.flt, ok = b => f === 'all' || (f === 'min' && (b.tf === '5m' || b.tf === '15m')) || (f === 'hr' && (b.tf === '1h' || b.tf === '4h')) || (f === 'day' && b.tf === '1d') || (f === 'evo' && b.evo);
   const chips = [['all', 'arFAll'], ['min', 'arFMin'], ['hr', 'arFHr'], ['day', 'arFDay'], ['evo', 'arFEvo']].map(([v, l]) => `<button data-ar="flt" data-v="${v}" class="${f === v ? 'on' : ''}">${t(l)}</button>`).join('');
   const list = rows.map((r, k) => ({r, k})).filter(x => ok(x.r.b)), shown = AR2.more ? list : list.slice(0, 8);
-  return `<div class="card"><div class="seg sm" style="flex-wrap:wrap">${chips}</div>${arFilters()}</div>` + shown.map(x => arBotCard(x.r, x.k)).join('')
+  return bgHtml() + atPanelHtml() + `<div class="card"><div class="seg sm" style="flex-wrap:wrap">${chips}</div>${arFilters()}</div>` + shown.map(x => arBotCard(x.r, x.k)).join('')
     + (list.length > 8 ? `<button class="full" data-ar="more" data-v="${AR2.more ? 0 : 1}">${t(AR2.more ? 'arShowTop' : 'arShowAll')}</button>` : '')
     + `<button class="full mt" id="arReset">${t('arReset')}</button>`;
 }
@@ -5023,10 +5084,257 @@ function renderDsAcc(){
   box.innerHTML = h;
 }
 const _rds19 = renderDsStats; renderDsStats = function(){ _rds19(); try{ renderDsAcc(); }catch(e){} };
+// ================= v7.9: auto-learner for every losing bot =================
+const ATN = lsGet('arena:tuned', {});
+const ATS = {busy:false, last:0, on:lsGet('arena:auto', true), msg:''};
+function atApply(){ Object.keys(ATN).forEach(id => { const b = ARB.find(x => x.id === id), s = ATN[id]; if (b && s && s.g) Object.assign(b, s.g, {tuned:s.gen}); }); }
+atApply();
+const atDay = () => new Date().toISOString().slice(0, 10);
+function atLosers(){
+  return ARB.filter(b => !b.evo).map(b => {
+    const hs = ARN.hist[b.id] || [], ls = ARN.live.tr.filter(x => x.id === b.id && x.res && !x.res.na).map(x => ({t:x.t, pnl:x.res.pnl})), st = arStats(hs.concat(ls));
+    return {b, st};
+  }).filter(r => r.st.n >= 10 && r.st.pnl < 0).sort((x, y) => x.st.pnl - y.st.pnl);
+}
+async function atTune(b, r){
+  r = r || EVOST.rnd;
+  const tf = b.tf, arr = (tf === '5m' || tf === '15m') ? await evoLoad(tf) : (await proofLoad(tf)).map(pc);
+  if (arr.length < 150) return null;
+  const iv = arIv(), g0 = {otm:b.otm, pct:b.pct || 60, slx:b.slx || 1, H:b.H || ARN.H, side:b.side || 'any', minB:b.minB || 0, src:b.src};
+  const base = evoEval(g0, tf, arr, iv), seen = {[gKey(g0)]:1};
+  let pop = [base];
+  for (let gen = 0; gen < 3; gen++){
+    const el = pop.slice().sort((a, c) => c.fit - a.fit).slice(0, 4), kids = []; let guard = 0;
+    while (kids.length < 10 && guard++ < 60){ const g = gMutate(el[Math.floor(r()*el.length)].g, r), k = gKey(g); if (seen[k]) continue; seen[k] = 1; kids.push(evoEval(g, tf, arr, iv)); if (kids.length % 3 === 0) await new Promise(f => setTimeout(f, 0)); }
+    pop = el.concat(kids);
+  }
+  const best = pop.slice().sort((a, c) => c.fit - a.fit)[0];
+  return {base, best, arr, iv};
+}
+async function atRun(n){
+  if (ATS.busy || !ATS.on) return; ATS.busy = true; ATS.msg = ''; if (S.tab === 'arena') renderArena();
+  let kept = 0;
+  try{
+    const now = Date.now();
+    const list = atLosers().filter(x => { const s = ATN[x.b.id]; return !s || (now - (s.ts || 0) > 30*60000 && (s.day !== atDay() || (s.cnt || 0) < 3)); }).slice(0, n || 3);
+    for (const x of list){
+      const b = x.b, res = await atTune(b); if (!res) continue;
+      const st = ATN[b.id] = ATN[b.id] || {gen:0, log:[], cnt:0, day:atDay()};
+      if (st.day !== atDay()){ st.day = atDay(); st.cnt = 0; }
+      st.ts = Date.now();
+      if (res.best.fit > 0 && res.best.fit > res.base.fit + 0.3 && gKey(res.best.g) !== gKey(res.base.g) && res.best.train.pnl > 0){
+        const d = Object.keys(GENE).filter(k => res.base.g[k] !== res.best.g[k]).map(k => ({k, a:res.base.g[k], b:res.best.g[k]}));
+        st.gen++; st.cnt++; st.g = res.best.g; st.log = (st.log || []).concat([{ts:Date.now(), id:b.id, gen:st.gen, d, a:+res.base.fit.toFixed(2), c:+res.best.fit.toFixed(2)}]).slice(-6);
+        Object.assign(b, res.best.g, {tuned:st.gen});
+        ARN.hist[b.id] = arSimHist(b, res.arr, res.iv, Math.floor(res.arr.length*0.7), res.arr.length);
+      } else kept++;
+      lsSet('arena:tuned', ATN);
+    }
+  }catch(e){ ATS.msg = 'evoLoadFail'; }
+  ATS.busy = false; ATS.last = Date.now(); ATS.kept = kept; if (S.tab === 'arena') renderArena();
+}
+function atLogAll(){ const a = []; Object.keys(ATN).forEach(id => (ATN[id].log || []).forEach(x => a.push(x))); return a.sort((p, q) => q.ts - p.ts).slice(0, 8); }
+function atPanelHtml(){
+  const los = atLosers(), log = atLogAll();
+  let h = `<div class="card"><div class="sec"><h2>${t('atH')}</h2></div><div class="note" style="margin-top:0">${t('atNote')}</div>`
+    + `<label class="cb mt" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="atOn" ${ATS.on ? 'checked' : ''} style="width:22px;height:22px"> <span>${t('atOn')}</span></label>`
+    + `<div class="note">${fmtT(t('atLosers'), {n:los.length})}</div>`
+    + `<button class="pri full mt" data-at="run"${ATS.busy ? ' disabled' : ''}>${ATS.busy ? t('atBusy') : t('atRunBtn')}</button>`
+    + (ATS.kept ? `<div class="note">${t('atNoGain')}</div>` : '') + (ATS.msg ? `<div class="warnbox mt">${t(ATS.msg)}</div>` : '')
+    + `<h2 class="h2s">${t('atLogH')}</h2>` + (log.length ? log.map(x => { const b = ARB.find(z => z.id === x.id); return `<div class="note" style="margin:3px 0">${fmtT(t('atLogRow'), {b:b ? arLab(b) : x.id, d:evoDiff(x), a:x.a, c:x.c})}</div>`; }).join('') : `<div class="note" style="margin-top:0">${t('atNone')}</div>`)
+    + `<div class="warnbox mt">${t('atWarn')}</div></div>`;
+  return h;
+}
+document.addEventListener('click', ev => {
+  const e = ev.target && ev.target.closest ? ev.target.closest('button') : null; if (!e || !e.dataset || e.dataset.at !== 'run') return;
+  atRun(4);
+});
+document.addEventListener('change', ev => { if (ev.target && ev.target.id === 'atOn'){ ATS.on = ev.target.checked; lsSet('arena:auto', ATS.on); } });
+setInterval(() => { if (ARN.loaded && ATS.on && !ATS.busy && Date.now() - ATS.last > 600000) atRun(2); }, 60000);
+// ================= v8.0: merge results of the background bots (state.json from GitHub Actions) =================
+const BG = {st:null, tried:false, err:false};
+async function bgSync(){
+  if (typeof location === 'undefined' || !/^https?:/.test(location.protocol || '')) { BG.tried = true; return; }
+  try{
+    const r = await fetch('state.json?t=' + Date.now(), {cache:'no-store'}); if (!r.ok) throw 0;
+    const j = await r.json(); BG.tried = true; BG.err = false; if (!j || !j.status) return;
+    const prevTs = lsGet('bg:ts', 0); BG.st = j.status;
+    if (!j.status.ok || !j.data || j.status.ts === prevTs){ if (S.tab === 'arena') renderArena(); return; }
+    const d = j.data;
+    if (d['arena:live']){ const L = ARN.live, have = {}; L.tr.forEach(x => have[x.id + '|' + x.k] = x);
+      d['arena:live'].tr.forEach(x => { const k = x.id + '|' + x.k, h = have[k]; if (!h){ L.tr.push(x); have[k] = x; } else if (!h.res && x.res) h.res = x.res; });
+      L.tr.sort((a, b) => a.t - b.t); Object.assign(L.seen, d['arena:live'].seen || {}); arSave(); }
+    if (d['arena:evo']) Object.keys(d['arena:evo']).forEach(tf => { const s = d['arena:evo'][tf]; if (s && s.champ && (!EVO[tf] || (EVO[tf].gen || 0) < s.gen)) EVO[tf] = s; });
+    if (d['arena:tuned']) Object.keys(d['arena:tuned']).forEach(id => { const s = d['arena:tuned'][id]; if (s && (!ATN[id] || (ATN[id].gen || 0) < s.gen)) ATN[id] = s; });
+    lsSet('arena:evo', EVO); lsSet('arena:tuned', ATN); lsSet('bg:ts', j.status.ts);
+    ['5m', '15m'].forEach(tf => { if (EVO[tf] && EVO[tf].champ) evoSync(tf); }); atApply();
+    if (ARN.loaded){ ARN.loaded = false; arLoad(); } else if (S.tab === 'arena') renderArena();
+  }catch(e){ BG.tried = true; BG.err = true; }
+}
+function bgHtml(){
+  const s = BG.st; let body;
+  if (!s) body = `<div class="note" style="margin-top:0">${t('bgNone')}</div>`;
+  else if (!s.ok) body = `<div class="warnbox">${t('bgBad')}</div>`;
+  else { const m = Math.max(0, Math.round((Date.now() - s.ts)/60000));
+    body = `<div class="note" style="margin-top:0">${fmtT(t('bgOk'), {m, n:s.liveTrades, s:s.settled, u:s.tunedBots, g5:s.gen5m, g15:s.gen15m})}</div>` + (m > 90 ? `<div class="warnbox mt">${fmtT(t('bgOld'), {m})}</div>` : ''); }
+  return `<div class="card"><div class="sec"><h2>${t('bgH')}</h2></div>${body}</div>`;
+}
+setTimeout(bgSync, 2500); setInterval(bgSync, 300000);
+// ================= v8.1: break levels (how far must BTC move to break the last candle's high/low) =================
+const BRK = {busy:false, rows:null, err:false, ts:0};
+const brkF = v => Math.round(v).toLocaleString('en-US');
+function brkSolve(ty, K, T, iv, target, spot){
+  // BTC level at which the option's model price equals `target` (IV and time held constant)
+  let lo = ty === 'C' ? spot : spot*0.4, hi = ty === 'C' ? spot*2.5 : spot;
+  const f = s => bs(ty, s, K, T, iv) - target;
+  if (ty === 'C'){ if (f(hi) < 0) return null; for (let i = 0; i < 60; i++){ const m = (lo + hi)/2; if (f(m) < 0) lo = m; else hi = m; } }
+  else { if (f(lo) < 0) return null; for (let i = 0; i < 60; i++){ const m = (lo + hi)/2; if (f(m) > 0) lo = m; else hi = m; } }
+  return (lo + hi)/2;
+}
+async function brkLoad(){
+  if (BRK.busy) return; BRK.busy = true; BRK.err = false; if (S.tab === 'brk') renderBrk();
+  try{
+    const spot = S.spot || +(S.btc && S.btc.close) || 0; if (!spot) throw new Error('spot');
+    const otmP = +N('brkOtm') || 3, ex = expKeys().find(e => (parseExp(e) - Date.now())/3600000 >= 12), rows = [];
+    for (const tf of ['5m', '15m', '1h', '4h', '1d']){
+      await brkArr(tf);
+      const c = lastClosed(await candles('BTCUSD', tf), tf); if (!c) continue;
+      const o = +c.open, h = +c.high, l = +c.low, cl = +c.close, red = cl < o, row = {tf, red, o, h, l, c:cl, time:c.time, spot};
+      row.lvl = red ? h : l; row.pct = (row.lvl - spot)/spot*100; row.d = row.lvl - spot;
+      const ty = red ? 'C' : 'P', list = ex && S.exp[ex] && S.exp[ex][ty];
+      if (list && list.length){
+        const op = pickStrike(list, spot*(1 + (red ? 1 : -1)*otmP/100)), cd = await candles('MARK:' + op.symbol, tf).catch(() => []);
+        const oc = cd.find(x => x.time === c.time) || lastClosed(cd, tf), tk = S.tick[op.symbol], mk = tk ? +tk.mark_price : (cd.length ? +cd[cd.length - 1].close : 0);
+        if (oc && mk > 0){
+          const T = (parseExp(ex) - Date.now())/3600000/8760, iv = impliedVol(ty, spot, op.strike, T, mk) || ivOf(tk && tk.quotes) || 0.5;
+          row.opt = {sym:op.symbol, ty, o:+oc.open, l:+oc.low, c:+oc.close, hi:+oc.high, mk, lvl:+oc.high <= mk ? null : brkSolve(ty, op.strike, T, iv, +oc.high, spot), done:+oc.high <= mk};
+        }
+      }
+      rows.push(row);
+    }
+    BRK.rows = rows; BRK.ts = Date.now();
+  }catch(e){ BRK.err = true; }
+  BRK.busy = false; if (S.tab === 'brk') renderBrk();
+}
+function brkDist(lvl, spot){ const d = lvl - spot, sg = d >= 0 ? '+' : '−'; return fmtT(t('brkDist'), {sg, pct:Math.abs(d/spot*100).toFixed(2), d:brkF(Math.abs(d))}); }
+
+// ---- chances + candle pictures ----
+BRK.H = lsGet('brk:h', 6); BRK.arr = {};
+async function brkArr(tf){
+  if (BRK.arr[tf]) return BRK.arr[tf];
+  try{ BRK.arr[tf] = (tf === '5m' || tf === '15m') ? await evoLoad(tf) : (await proofLoad(tf)).map(pc); }catch(e){ BRK.arr[tf] = null; }
+  return BRK.arr[tf];
+}
+function brkSigma(){
+  try{ const ex = expKeys().find(e => (parseExp(e) - Date.now())/3600000 >= 12) || expKeys()[0], sp = S.spot, l = S.exp[ex].C, o = pickStrike(l, sp), v = ivOf(S.tick[o.symbol] && S.tick[o.symbol].quotes); return v > 0.1 && v < 4 ? v : 0.5; }catch(e){ return 0.5; }
+}
+function brkPModel(lvl, spot, Hh){ // chance BTC touches lvl within Hh hours (no drift)
+  const sd = brkSigma()*Math.sqrt(Math.max(Hh, 0.01)/8760), z = Math.abs(Math.log(lvl/spot))/sd; return Math.min(100, 2*(1 - ncdf(z))*100);
+}
+function brkPHist(arr, tf, red, up, lvl, spot, Hh){
+  if (!arr || arr.length < 80) return null;
+  const d = Math.abs(lvl/spot - 1), m = Math.max(1, Math.round(Hh*3600/PER(tf))); let n = 0, k = 0;
+  for (let i = 0; i < arr.length - m - 1; i++){
+    const c = arr[i]; if ((c.close < c.open) !== red) continue; n++;
+    const tg = up ? c.close*(1 + d) : c.close*(1 - d);
+    for (let j = i + 1; j <= i + m; j++){ if (up ? arr[j].high >= tg : arr[j].low <= tg){ k++; break; } }
+  }
+  return n >= 15 ? {n, k, p:k/n*100} : null;
+}
+function brkProbRow(lbl, lvl, spot, tf, red, up){
+  const m = brkPModel(lvl, spot, BRK.H), hs = brkPHist(BRK.arr[tf], tf, red, up, lvl, spot, BRK.H);
+  return hs ? fmtT(t('brkProbRow'), {lbl, m:m.toFixed(0), p:hs.p.toFixed(0), k:hs.k, n:hs.n}) : fmtT(t('brkProbRowM'), {lbl, m:m.toFixed(0)});
+}
+function brkSvg(o, h, l, c, spot, lvl, w, hh){
+  w = w || 54; hh = hh || 96; const lo = Math.min(l, spot, lvl || l), hi = Math.max(h, spot, lvl || h), pad = 6, Y = v => pad + (hi - v)/(hi - lo || 1)*(hh - 2*pad), red = c < o, col = red ? '#e5534b' : '#2da44e', x = w/2;
+  let s = `<svg width="${w}" height="${hh}" viewBox="0 0 ${w} ${hh}" style="flex:none"><line x1="${x}" x2="${x}" y1="${Y(h)}" y2="${Y(l)}" stroke="${col}" stroke-width="2"/><rect x="${x - 9}" y="${Y(Math.max(o, c))}" width="18" height="${Math.max(2, Math.abs(Y(o) - Y(c)))}" fill="${col}"/>`;
+  if (lvl) s += `<line x1="0" x2="${w}" y1="${Y(lvl)}" y2="${Y(lvl)}" stroke="#d29922" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+  s += `<line x1="0" x2="${w}" y1="${Y(spot)}" y2="${Y(spot)}" stroke="currentColor" stroke-width="1" opacity=".6"/></svg>`;
+  return s;
+}
+function brkCard(r){
+  const hm = new Date((r.time + PER(r.tf))*1000 + 19800000).toISOString().slice(11, 16);
+  const tfn = {'5m':'5m', '15m':'15m', '1h':'1H', '4h':'4H', '1d':'1D'}[r.tf], col = r.red ? 'var(--red,#e5534b)' : 'var(--green,#2da44e)';
+  const broken = r.red ? r.spot >= r.h : r.spot <= r.l;
+  let h = `<div class="card"><div class="sec"><h2>${tfn} · ${t(r.red ? 'brkRed' : 'brkGreen')}</h2></div>`
+    + `<div style="display:flex;gap:12px;align-items:center">${brkSvg(r.o, r.h, r.l, r.c, r.spot, r.lvl)}<div style="flex:1"><div class="mut sm">${fmtT(t('brkClosed'), {t:hm})} · ${fmtT(t('brkOhlc'), {o:brkF(r.o), h:brkF(r.h), l:brkF(r.l), c:brkF(r.c)})}</div>`
+    + `</div></div>`
+    + `<div style="margin:8px 0;padding:10px;border-radius:10px;border:1px solid ${col}"><div class="mut sm">${fmtT(t(r.red ? 'brkHiRow' : 'brkLoRow'), {lvl:'<b>' + brkF(r.lvl) + '</b>'})}</div>`
+    + `<div style="font-size:20px;font-weight:700;margin-top:2px">${broken ? fmtT(t('brkDone'), {pct:Math.abs(r.pct).toFixed(2)}) : brkDist(r.lvl, r.spot)}</div></div>`;
+  h += `<div class="mut sm" style="margin:4px 0"><b>${fmtT(t('brkPH'), {h:BRK.H})}</b><br>${brkProbRow(t('brkProbHi'), r.h, r.spot, r.tf, r.red, true)}<br>${brkProbRow(t('brkProbLo'), r.l, r.spot, r.tf, r.red, false)}</div>`;
+  if (r.opt){ const p = r.opt, up = p.ty === 'C';
+    h += `<div style="display:flex;gap:12px;align-items:center;margin-top:6px">${brkSvg(p.o, p.hi, p.l, p.c, p.mk, p.hi, 54, 90)}<div style="flex:1"><div class="mut sm">${fmtT(t('brkOptH'), {sym:p.sym, hi:p.hi.toFixed(1), mk:p.mk.toFixed(1)})}</div>`
+      + `<div style="margin:4px 0 2px;font-size:16px;font-weight:600">${p.done || p.lvl === null ? t('brkOptDone') : fmtT(t('brkOptSl'), {lvl:brkF(p.lvl)}) + ' · ' + brkDist(p.lvl, r.spot)}</div>`
+      + ((p.done || p.lvl === null) ? '' : `<div class="mut sm">${brkProbRow(t('brkProbSl'), p.lvl, r.spot, r.tf, r.red, up)}</div>`) + `</div></div>`;
+  } else h += `<div class="note">${t('brkNoOpt')}</div>`;
+  return h + `</div>`;
+}
+function renderBrk(){
+  if (S.tab !== 'brk') return; if (typeof renderBrc === 'function') renderBrc(); const hs = $('brkH'); if (hs) hs.value = String(BRK.H); const box = $('brkOut'); if (!box) return;
+  if (!BRK.rows){ box.innerHTML = `<div class="note">${BRK.err ? t('brkErr') : t('brkLoad')}</div>`; if (!BRK.busy && !BRK.err) brkLoad(); return; }
+  const sp = BRK.rows.length ? BRK.rows[0].spot : 0;
+  box.innerHTML = `<div class="note" style="margin:0 0 8px">${fmtT(t('brkNow'), {s:brkF(sp)})}${BRK.busy ? ' · ' + t('brkLoad') : ''}${BRK.err ? ' · ' + t('brkErr') : ''}</div>` + BRK.rows.map(brkCard).join('') + `<div class="warnbox">${t('brkNote')}</div>`;
+}
+document.addEventListener('click', ev => { const e = ev.target && ev.target.closest ? ev.target.closest('button') : null; if (e && e.id === 'brkGo') brkLoad(); });
+setInterval(() => { if (S.tab === 'brk' && !BRK.busy && Date.now() - BRK.ts > 60000) brkLoad(); }, 20000);
+
+// ---- option chain picker ----
+const BRC = {ex:'', tf:'1h', sd:'auto', n:10, busy:false, rows:null, info:null, cache:{}};
+async function brcLoad(){
+  if (BRC.busy) return; BRC.busy = true; BRC.rows = null; renderBrc();
+  try{
+    const spot = S.spot || +(S.btc && S.btc.close) || 0, ex = BRC.ex || expKeys()[0]; if (!spot || !ex || !S.exp[ex]) throw 0;
+    await brkArr(BRC.tf); const bc = lastClosed(await candles('BTCUSD', BRC.tf), BRC.tf); if (!bc) throw 0;
+    const red = +bc.close < +bc.open, ty = BRC.sd === 'auto' ? (red ? 'C' : 'P') : BRC.sd, T = (parseExp(ex) - Date.now())/3600000/8760;
+    const all = (S.exp[ex][ty] || []).slice().sort((a, b) => a.strike - b.strike);
+    const pick = ty === 'C' ? all.filter(o => o.strike >= spot*0.97).slice(0, BRC.n) : all.filter(o => o.strike <= spot*1.03).slice(-BRC.n).reverse();
+    const rows = [];
+    for (let i = 0; i < pick.length; i += 6){
+      const part = await Promise.all(pick.slice(i, i + 6).map(async o => {
+        const key = o.symbol + '|' + BRC.tf, c = BRC.cache[key]; let cd;
+        if (c && Date.now() - c.ts < 60000) cd = c.cd; else { cd = await candles('MARK:' + o.symbol, BRC.tf).catch(() => []); BRC.cache[key] = {ts:Date.now(), cd}; }
+        const oc = cd.find(x => x.time === bc.time) || lastClosed(cd, BRC.tf), tk = S.tick[o.symbol], mk = tk ? +tk.mark_price : 0;
+        if (!oc || !(mk > 0)) return {o, none:true};
+        const hi = +oc.high, iv = impliedVol(ty, spot, o.strike, T, mk) || ivOf(tk && tk.quotes) || 0.5, done = hi <= mk;
+        return {o, mk, hi, oo:+oc.open, ol:+oc.low, oc:+oc.close, done, lvl:done ? null : brkSolve(ty, o.strike, T, iv, hi, spot), otm:Math.abs(o.strike - spot)/spot*100*(ty === 'C' ? (o.strike >= spot ? 1 : -1) : (o.strike <= spot ? 1 : -1))};
+      }));
+      rows.push(...part);
+    }
+    BRC.rows = rows; BRC.info = {tf:BRC.tf, red, ty, ex, spot};
+  }catch(e){ BRC.rows = []; BRC.info = null; }
+  BRC.busy = false; renderBrc();
+}
+function renderBrc(){
+  const box = $('brkChain'); if (!box || S.tab !== 'brk') return;
+  const ks = expKeys(); if (!BRC.ex || !ks.includes(BRC.ex)) BRC.ex = ks[0] || '';
+  const sel = (id, opts, cur) => `<select id="${id}">${opts.map(([v, l]) => `<option value="${v}"${String(v) === String(cur) ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
+  const MON3 = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  let h = `<div class="card"><div class="sec"><h2>${t('brcH')}</h2></div>`
+    + `<div class="row2"><div><label>${t('brcEx')}</label>${sel('brcEx', ks.map(e => [e, e.slice(0, 2) + ' ' + MON3[+e.slice(2, 4) - 1] + ' ' + e.slice(4)]), BRC.ex)}</div>`
+    + `<div><label>${t('brcTf')}</label>${sel('brcTf', [['5m', '5m'], ['15m', '15m'], ['1h', '1H'], ['4h', '4H'], ['1d', '1D']], BRC.tf)}</div></div>`
+    + `<div class="row2 mt"><div><label>${t('brcSd')}</label>${sel('brcSd', [['auto', t('brcAuto')], ['C', t('brcCall')], ['P', t('brcPut')]], BRC.sd)}</div>`
+    + `<div><label>${t('brcN')}</label>${sel('brcN', [[5, 5], [10, 10], [15, 15], [20, 20]], BRC.n)}</div></div>`
+    + `<button class="pri full mt" id="brcGo"${BRC.busy ? ' disabled' : ''}>${BRC.busy ? t('brcLoad') : t('brcRefresh')}</button>`;
+  if (BRC.rows && BRC.info){
+    const I = BRC.info, sp = S.spot || 0;
+    h += `<div class="note">${fmtT(t('brcInfo'), {tf:{'5m':'5m', '15m':'15m', '1h':'1H', '4h':'4H', '1d':'1D'}[I.tf], col:t(I.red ? 'brkRed' : 'brkGreen'), sd:I.ty === 'C' ? 'CALL' : 'PUT', ex:I.ex})}</div>`
+      + `<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><tr style="text-align:left;opacity:.7"><th>${t('brcCStrike')}</th><th>${t('brcCOtm')}</th><th>${t('brcCMark')}</th><th>${t('brcCHi')}</th><th>${t('brcCLvl')}</th><th>${t('brcCProb')}</th></tr>`
+      + BRC.rows.map(r => { if (r.none) return `<tr><td>${r.o.strike}</td><td colspan="5">–</td></tr>`;
+        const up = I.ty === 'C', pm = r.done ? null : brkPModel(r.lvl, I.spot || sp, BRK.H), hs = r.done ? null : brkPHist(BRK.arr[I.tf], I.tf, I.red, up, r.lvl, I.spot || sp, BRK.H);
+        return `<tr style="border-top:1px solid rgba(128,128,128,.25)"><td><b>${brkF(r.o.strike)}</b><br>${brkSvg(r.oo, r.hi, r.ol, r.oc, r.mk, r.hi, 30, 44)}</td><td>${r.otm.toFixed(1)}%</td><td>${r.mk.toFixed(1)}</td><td>${r.hi.toFixed(1)}</td><td>${r.done ? t('brcAlready') : '<b>' + brkF(r.lvl) + '</b><br><small>' + brkDist(r.lvl, sp) + '</small>'}</td><td>${r.done ? '–' : '<b>' + pm.toFixed(0) + '%</b>' + (hs ? '<br><small>' + hs.p.toFixed(0) + '% (' + hs.n + ')</small>' : '')}</td></tr>`; }).join('')
+      + `</table></div><div class="note">${fmtT(t('brkPH'), {h:BRK.H})} — ${t('brkProbNote')}</div>`;
+  } else if (BRC.rows && !BRC.rows.length) h += `<div class="note">${t('brcNone')}</div>`;
+  box.innerHTML = h + '</div>';
+}
+document.addEventListener('change', ev => { const e = ev.target; if (!e || !e.id || e.id.indexOf('brc') !== 0) return;
+  if (e.id === 'brcEx') BRC.ex = e.value; else if (e.id === 'brcTf') BRC.tf = e.value; else if (e.id === 'brcSd') BRC.sd = e.value; else if (e.id === 'brcN') BRC.n = +e.value; });
+document.addEventListener('click', ev => { const e = ev.target && ev.target.closest ? ev.target.closest('button') : null; if (e && e.id === 'brcGo') brcLoad(); });
+
+document.addEventListener('change', ev => { const e = ev.target; if (e && e.id === 'brkH'){ BRK.H = +e.value || 6; lsSet('brk:h', BRK.H); if (S.tab === 'brk'){ renderBrk(); renderBrc(); } } });
 
 
 // ---------- settings (auto-save) ----------
-const SAVE_IDS = ['otm','oo','oh','ol','oc','e1','e2','sl','pct','cap','lots','riskp','fx','feep','dPx','dSell','dMove','aLow','aHigh',
+const SAVE_IDS = ['brkOtm','otm','oo','oh','ol','oc','e1','e2','sl','pct','cap','lots','riskp','fx','feep','dPx','dSell','dMove','aLow','aHigh',
   'kC','eC','kP','eP','otm2','mv2','inv2','lots2','lev2','hrs2','bmin','rkSlip','bal','oSpan','oIv','dOtm','dMin','dTgt','btDays','btMode','btOtm','btIv','btMin','btPct','btTp','jLim','btSpr','bud','heatP','rnN','rnW','rnAW','rnAL','odMaxL','odMaxD'];
 function saveSettings(){
   try{
