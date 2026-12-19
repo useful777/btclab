@@ -703,6 +703,7 @@ body.cockon{overflow:hidden}
     <div class="sec"><h2 data-i="jStats"></h2></div>
     <div id="jstats" class="tiles"></div>
   </div>
+  <div id="jrNet"></div>
   <div class="card">
     <div class="sec"><h2 data-i="jNew"></h2>
       <div class="seg sm" id="jDir"><button data-d="S" class="on" data-i="jSell"></button><button data-d="B" data-i="jBuy"></button></div>
@@ -1892,6 +1893,60 @@ Object.assign(I18N.en, {
   brkHL:'Within how many hours? (for the chance)', brkHopt:'{h} hours', brkPH:'Chance within the next {h} hours', brkProbHi:'Chance the high breaks', brkProbLo:'Chance the low breaks', brkProbSl:'Chance the option SL is hit',
   brkProbRow:'{lbl}: model <b>{m}%</b> · history <b>{p}%</b> ({k}/{n} times)', brkProbRowM:'{lbl}: model <b>{m}%</b> (no history data)', brcCProb:'Chance',
   brkProbNote:'Model = rough chance from BTC\'s current volatility (IV). History = among thousands of past candles of the same colour, how often BTC covered the same distance within the same hours. Both are estimates, not guarantees.', brkCandle:'Candle'
+});
+Object.assign(I18N.mr, {
+  ssH:'सेटअप स्कोअर (इतिहासावरून)', ssBand3:'मजबूत', ssBand2:'ठीक', ssBand1:'कमकुवत', ssLoad:'इतिहास लोड होत आहे…',
+  ssBasis:'आत्ताच्या {col} {tf} कॅन्डलसारख्या (अंतर जवळपास तेवढंच) {n} कॅन्डल्स इतिहासात मिळाल्या. त्यापैकी {k} मध्ये पुढच्या {h} तासांत कॅन्डलचा {lvl} तुटला नाही.', ssHi:'हाय', ssLo:'लो', ssRed:'लाल', ssGreen:'हिरवी',
+  ssNow:'याच तासाला (IST {hr}:00) असे {n} केसेसपैकी {p}% सुरक्षित · {dw} या वारी {n2} केसेसपैकी {p2}%', ssNone:'अशा कॅन्डल्स पुरेशा नाहीत, स्कोअर देता आला नाही.', ssDet:'तास आणि वारनुसार निकाल', ssHrH:'तास (IST)', ssDowH:'वार', ssSafe:'सुरक्षित %',
+  dow0:'रवि', dow1:'सोम', dow2:'मंगळ', dow3:'बुध', dow4:'गुरु', dow5:'शुक्र', dow6:'शनि',
+  ssNote:'स्कोअर = इतिहासात तसंच घडल्यावर किती वेळा SL लेव्हल (कॅन्डलचा हाय/लो) तुटली नाही. ही हमी नाही, फक्त मागचा अनुभव.',
+  sbH:'शक्यतेचा खरेपणा तपासणी', sbRow:'ॲपने {a}% सांगितलं → प्रत्यक्षात {b}% ({n} केसेस)', sbNone:'अजून निकाल जमा व्हायचा आहे. ब्रेक लेव्हल टॅब उघडा, तो आपोआप नोंदी करतो आणि वेळ संपल्यावर निकाल लिहितो.', sbNote:'दोन आकडे जवळ असतील तर मॉडेलवर भरवसा ठेवता येतो.', sbPend:'निकालाची वाट बघणाऱ्या नोंदी: {n}',
+  staleB:'⚠ डेटा {m} मिनिटांपासून अपडेट झालेला नाही. आत्ताच्या किमतींवर निर्णय घेऊ नका; इंटरनेट तपासा किंवा पेज रिफ्रेश करा.',
+  ruleH:'नियम-तपासणी (शेवटचे {n} ट्रेड्स)', ruleRow:'SL न लावलेले: <b>{a}</b> · सुरक्षा गेट ओलांडून घेतलेले: <b>{b}</b>', ruleTip:'SL नसलेला विक्रीचा ट्रेड म्हणजे तोटा मर्यादेबाहेर जाऊ शकतो. प्रत्येक ट्रेडला SL लावा.', ruleGood:'सगळ्या ट्रेड्सना SL आहे आणि गेट ओलांडलेलं नाही. छान.',
+  jrCsvB:'जर्नल CSV म्हणून डाउनलोड करा'
+});
+Object.assign(I18N.en, {
+  ssH:'Setup score (from history)', ssBand3:'Strong', ssBand2:'OK', ssBand1:'Weak', ssLoad:'Loading history…',
+  ssBasis:'Found {n} past {col} {tf} candles like this one (similar distance). In {k} of them the candle {lvl} was not broken within the next {h} hours.', ssHi:'high', ssLo:'low', ssRed:'red', ssGreen:'green',
+  ssNow:'At this hour (IST {hr}:00): {p}% safe of {n} cases · on {dw}: {p2}% of {n2} cases', ssNone:'Not enough similar candles to score.', ssDet:'Results by hour and weekday', ssHrH:'Hour (IST)', ssDowH:'Day', ssSafe:'Safe %',
+  dow0:'Sun', dow1:'Mon', dow2:'Tue', dow3:'Wed', dow4:'Thu', dow5:'Fri', dow6:'Sat',
+  ssNote:'Score = how often, in history, the SL level (candle high/low) was NOT broken. Not a guarantee, only past experience.',
+  sbH:'Is the chance honest? (scoreboard)', sbRow:'App said {a}% → actually {b}% ({n} cases)', sbNone:'No results yet. Open the Break levels tab; it logs entries automatically and records results once the time is up.', sbNote:'If the two numbers are close, you can trust the model more.', sbPend:'Entries waiting for a result: {n}',
+  staleB:'⚠ Data has not updated for {m} minutes. Do not decide on current prices; check the internet or refresh the page.',
+  ruleH:'Rule check (last {n} trades)', ruleRow:'Without SL: <b>{a}</b> · taken past the safety gate: <b>{b}</b>', ruleTip:'A sell trade without SL can lose more than your limit. Put an SL on every trade.', ruleGood:'All trades have an SL and none passed the gate. Good.',
+  jrCsvB:'Download journal as CSV'
+});
+Object.assign(I18N.mr, {
+  tdMoreH:'अजून मदत: IV, स्ट्राईक्स, बॉट्स',
+  ivH:'प्रीमियम महाग की स्वस्त?', ivRow:'आत्ताची IV <b>{iv}%</b> · मागच्या 7 दिवसांची प्रत्यक्ष हालचाल (रिअलाइज्ड) <b>{rv}%</b>', ivRich:'IV प्रत्यक्ष हालचालीपेक्षा जास्त आहे, म्हणजे प्रीमियम महाग. विक्रेत्यासाठी ही चांगली बाजू आहे.', ivFair:'IV आणि प्रत्यक्ष हालचाल जवळपास सारखी आहेत. प्रीमियम योग्य दरात.', ivCheap:'IV प्रत्यक्ष हालचालीपेक्षा कमी आहे, म्हणजे प्रीमियम स्वस्त. विक्रीतून मिळणारा मोबदला कमी, धोका तोच.', ivRank:'आत्ताची IV ॲपने नोंदवलेल्या {n} नोंदींपैकी {r}% पेक्षा जास्त आहे.', ivRankNone:'IV रँकसाठी ॲप दर तासाला IV नोंदवतं. अजून {n}/24 नोंदी झाल्या आहेत.', ivLoad:'7 दिवसांचा डेटा लोड होत आहे…',
+  sgH:'₹500 मध्ये बसणारे स्ट्राईक्स', sgInfo:'{sd} · एक्स्पायरी {ex} · {h} तासांचा अंदाज · एका लॉटसाठी मार्जिन ≈ ${mg} (₹{mi})', sgCol:'स्ट्राईक|OTM|प्रीमियम|स्ट्राईक गाठण्याची शक्यता', sgNone:'सुचवण्यासाठी बसणारा स्ट्राईक मिळाला नाही (बजेट किंवा डेटा).', sgFit:'तुमच्या बजेटमध्ये {n} लॉट्स बसतात.', sgNoFit:'⚠ एका सेट (2 लेग) साठीही ₹{b} पुरेसे नाहीत; मार्जिन ≈ ₹{mi}.', sgNote:'क्रम = प्रीमियम × (स्ट्राईक न गाठण्याची शक्यता). हा सोपा अंदाज आहे, खात्रीचा सल्ला नाही.',
+  cnH:'बॉट्सची सहमती', cnRow:'आत्ता <b>{m}</b> / {n} बॉट्स Sell म्हणतात · CALL: <b>{c}</b> · PUT: <b>{p}</b>', cnNone:'आत्ता कोणताही बॉट Sell म्हणत नाही.', cnLoad:'कॅन्डल्स लोड होत आहेत…', cnNote:'बॉट्सची सध्याची शेवटची बंद कॅन्डल बघून मोजलं आहे. जास्त बॉट्स एकमत म्हणजे सेटअप मजबूत, पण हमी नाही.',
+  hlBtn:'तोट्यातले बॉट्स लपवा', hlOn:'तोट्यातले लपवलेले ({n})', hlNote:'20+ ट्रेड्स असलेले आणि एकूण तोट्यात असलेले बॉट्स लपवले जातात. इतिहास तसाच राहतो.',
+  jnH:'फी आणि स्प्रेड नंतर निव्वळ', jnRow:'एकूण निव्वळ <b class="{c}">{n}</b> (₹{ni}) · सरळ नफा {g} · फी {f} · स्प्रेड {s}', jnNote:'फी: Delta सारखी 0.03% (कमाल प्रीमियमच्या 3.5%) + 18% GST, प्रवेश आणि बाहेर पडताना. स्प्रेड: अर्धा स्प्रेड प्रत्येक वेळी. BTC भाव आत्ताचा धरला आहे, म्हणून अंदाजे.'
+});
+Object.assign(I18N.en, {
+  tdMoreH:'More help: IV, strikes, bots',
+  ivH:'Is the premium rich or cheap?', ivRow:'IV now <b>{iv}%</b> · last 7 days actual movement (realized) <b>{rv}%</b>', ivRich:'IV is above actual movement, so premium is rich. A good side for sellers.', ivFair:'IV and actual movement are close. Premium is fairly priced.', ivCheap:'IV is below actual movement, so premium is cheap. Less pay for the same risk.', ivRank:'Current IV is higher than {r}% of the {n} readings the app has logged.', ivRankNone:'For IV rank the app logs IV every hour. {n}/24 readings so far.', ivLoad:'Loading 7-day data…',
+  sgH:'Strikes that fit your ₹500', sgInfo:'{sd} · expiry {ex} · {h}-hour view · margin for one lot ≈ ${mg} (₹{mi})', sgCol:'Strike|OTM|Premium|Chance strike is reached', sgNone:'No fitting strike found (budget or data).', sgFit:'Your budget fits {n} lots.', sgNoFit:'⚠ ₹{b} is not enough even for one set (2 legs); margin ≈ ₹{mi}.', sgNote:'Order = premium × (chance the strike is NOT reached). A simple estimate, not advice.',
+  cnH:'Bot consensus', cnRow:'Right now <b>{m}</b> / {n} bots say Sell · CALL: <b>{c}</b> · PUT: <b>{p}</b>', cnNone:'No bot says Sell right now.', cnLoad:'Loading candles…', cnNote:'Counted from the latest closed candle of each timeframe. More bots agreeing means a stronger setup, but no guarantee.',
+  hlBtn:'Hide losing bots', hlOn:'Hidden losing bots ({n})', hlNote:'Bots with 20+ trades and a total loss are hidden. History is kept.',
+  jnH:'Net after fees and spread', jnRow:'Total net <b class="{c}">{n}</b> (₹{ni}) · gross {g} · fees {f} · spread {s}', jnNote:'Fees: Delta-style 0.03% (max 3.5% of premium) + 18% GST, on entry and exit. Spread: half the spread each time. Uses today\'s BTC price, so approximate.'
+});
+Object.assign(I18N.mr, {
+  btH:'सगळ्या वेळा एका नजरेत', btCol:'वेळ|तोडायची लेव्हल|अंतर|शक्यता', btSide:'लाल: हाय · हिरवी: लो',
+  alOn:'BTC लेव्हलच्या जवळ आला की सांगा (ॲप उघडं असताना)', alT:'⚠ BTC लेव्हलजवळ', alB:'{tf} कॅन्डलचा {lvl} ({v}) फक्त {d}% दूर आहे. BTC आत्ता {s}.', alHi:'हाय', alLo:'लो',
+  rcH:'शेवटच्या ट्रेडचं रिपोर्ट कार्ड', rc1:'निकाल: <b class="{c}">{n}</b> फी नंतर (सरळ {g}).', rc2:'होल्ड: {h}. प्रवेश {e} → बाहेर {x}{sl}', rcSlHit:' · SL ({s}) ला किंवा त्यापलीकडे बंद झाला.', rcSlOk:' · SL ({s}) लागला नाही.', rcNoSl:' · SL लावलेला नव्हता.',
+  rc3Good:'नियम: SL होता, गेट ओलांडलं नाही. शिस्त चांगली.', rc3Bad:'नियम: {w}. पुढच्या वेळी ते टाळा.', rcWSl:'SL लावला नव्हता', rcWOv:'सुरक्षा गेट ओलांडून घेतला', rcWBoth:'SL नव्हता आणि गेट ओलांडलं',
+  pvH:'बॉट्स आणि तुमचे ट्रेड्स', pvYou:'तुम्ही (शेवटचे {n} ट्रेड्स): विजय <b>{w}%</b> · एकूण {p}', pvBots:'टॉप {k} बॉट्स (पेपर): विजय <b>{w}%</b> · एका लॉटवर सरासरी {p}', pvNone:'बॉट्सचा इतिहास अजून लोड झाला नाही. अरेना टॅब एकदा उघडा.', pvNote:'दोन्हीत फरक मोठा असेल तर तुम्ही बॉट्सच्या नियमापासून दूर जात आहात किंवा बॉट्सचा इतिहास जास्त चांगला दिसत आहे (जुना डेटा).',
+  svW:'⚠ बॅकग्राउंड बॉट्सचा सर्व्हर {m} मिनिटांपासून थांबलेला दिसतो. GitHub → Actions तपासा.'
+});
+Object.assign(I18N.en, {
+  btH:'All timeframes at a glance', btCol:'Time|Level to break|Distance|Chance', btSide:'Red: high · Green: low',
+  alOn:'Alert me when BTC gets near a level (while the app is open)', alT:'⚠ BTC near a level', alB:'The {tf} candle {lvl} ({v}) is only {d}% away. BTC is {s} now.', alHi:'high', alLo:'low',
+  rcH:'Report card of your last trade', rc1:'Result: <b class="{c}">{n}</b> after fees (gross {g}).', rc2:'Held: {h}. Entry {e} → exit {x}{sl}', rcSlHit:' · closed at or beyond the SL ({s}).', rcSlOk:' · SL ({s}) was not hit.', rcNoSl:' · no SL was set.',
+  rc3Good:'Rules: SL was set, gate not bypassed. Good discipline.', rc3Bad:'Rules: {w}. Avoid that next time.', rcWSl:'no SL was set', rcWOv:'taken past the safety gate', rcWBoth:'no SL and the gate was bypassed',
+  pvH:'Bots vs your trades', pvYou:'You (last {n} trades): win rate <b>{w}%</b> · total {p}', pvBots:'Top {k} bots (paper): win rate <b>{w}%</b> · average per lot {p}', pvNone:'Bot history not loaded yet. Open the Arena tab once.', pvNote:'A big gap means you are drifting from the bots\' rule, or the bots\' history looks better than it will be live (old data).',
+  svW:'⚠ The background-bot server looks stopped for {m} minutes. Check GitHub → Actions.'
 });
 
 // ---------- helpers ----------
@@ -3637,7 +3692,7 @@ $('jLim').addEventListener('input', () => { renderSetup(); if (S.tab === 'journa
 // collapsible cards (less scrolling): tap the heading
 document.querySelectorAll('.card.fold > .sec').forEach(s => { s.onclick = () => s.parentNode.classList.toggle('open'); });
 // ================= v4.8: "Today" screen =================
-const TD = {src: (() => { try{ return localStorage.getItem('tdSrc') || 'both'; }catch(e){ return 'both'; } })()};
+const TD = {more:false, src: (() => { try{ return localStorage.getItem('tdSrc') || 'both'; }catch(e){ return 'both'; } })()};
 function tdSignal(){
   const c = S.btc;
   if (!c) return null;
@@ -3661,7 +3716,7 @@ function renderToday(){
   document.querySelectorAll('#tdTf button').forEach(b => b.classList.toggle('on', b.dataset.tf === S.tf));
   const sg = tdSignal(), tf = (S.btcTf || S.tf).toUpperCase(), L = Math.max(1, Math.floor(N('lots')) || 1);
   const li = limInfo();
-  let h = li && li.k !== 'limOk' ? li.html : '';
+  let h = (typeof staleHtml === 'function' ? staleHtml() : '') + (li && li.k !== 'limOk' ? li.html : '');
   if (!sg){ box.innerHTML = h + `<div class="note">${t('tdWaitData')}</div>`; return; }
   const sdName = sg.side === 'C' ? 'CALL' : 'PUT';
   const cch = sg.c.open > 0 ? (sg.c.close/sg.c.open - 1)*100 : 0, och = N('oo') > 0 ? (N('oc')/N('oo') - 1)*100 : 0;
@@ -3680,6 +3735,7 @@ function renderToday(){
   h += `<div class="card hero td-${T[2]}"><div class="mut sm">${t(T[1])}</div><div class="v big" style="font-size:26px;font-weight:800;margin:6px 0">${fmtT(t(T[0]), {sd:sdName})}</div>
 <div class="mut sm">${curSym() || '–'}</div><div class="mt">${rowsC}</div>${warn}${lv}${gateHtml()}<div class="note">${t('tdNext')}: ${nextTxt}</div></div>`;
   // every expiry at once: same OTM %, same side, with each option's own candle and levels
+  h += (typeof ssHtml === 'function' ? ssHtml(sg) : '') + (typeof ivHtml === 'function' ? `<details class="acc" style="margin:8px 0"${TD.more ? ' open' : ''} ontoggle="TD.more=this.open"><summary>${t('tdMoreH')}</summary>` + ivHtml() + sgHtml(sg) + cnHtml() + '</details>' : '');
   h += tdAllHtml(sg, L);
   // open trades with live P&L and distance to SL
   const open = JR.list.filter(j => j.exit == null).slice().reverse();
@@ -3702,6 +3758,7 @@ ${m > 0 ? `<button class="full mt" data-tdclose="${j.id}" data-px="${m}">${t('td
   const nTr = JR.list.filter(j => j.ts >= d0.getTime()).length, pnl = todayPnl(), lim = N('jLim');
   const left2 = lim > 0 ? Math.max(0, (1 - Math.max(0, -pnl)/lim)*100).toFixed(0) + '%' : '–';
   h += `<div class="card"><div class="sec"><h2>${t('tdSumH')}</h2></div><div class="tiles"><div class="tile"><div class="l">${t('tdTrades')}</div><div class="v">${nTr}</div></div><div class="tile"><div class="l">${t('tdResult')}</div><div class="v ${cls(pnl)}">${usd(pnl)}</div></div><div class="tile"><div class="l">${t('tdLimLeft')}</div><div class="v">${left2}</div></div></div></div>`;
+  h += (typeof ruleHtml === 'function' ? ruleHtml() : '');
   box.innerHTML = h;
 }
 $('tdBody').addEventListener('click', ev => {
@@ -4969,8 +5026,8 @@ function arTopView(rows){
 function arAllView(rows){
   const f = AR2.flt, ok = b => f === 'all' || (f === 'min' && (b.tf === '5m' || b.tf === '15m')) || (f === 'hr' && (b.tf === '1h' || b.tf === '4h')) || (f === 'day' && b.tf === '1d') || (f === 'evo' && b.evo);
   const chips = [['all', 'arFAll'], ['min', 'arFMin'], ['hr', 'arFHr'], ['day', 'arFDay'], ['evo', 'arFEvo']].map(([v, l]) => `<button data-ar="flt" data-v="${v}" class="${f === v ? 'on' : ''}">${t(l)}</button>`).join('');
-  const list = rows.map((r, k) => ({r, k})).filter(x => ok(x.r.b)), shown = AR2.more ? list : list.slice(0, 8);
-  return bgHtml() + atPanelHtml() + `<div class="card"><div class="seg sm" style="flex-wrap:wrap">${chips}</div>${arFilters()}</div>` + shown.map(x => arBotCard(x.r, x.k)).join('')
+  const nl = rows.filter(arLosing).length, list = rows.map((r, k) => ({r, k})).filter(x => ok(x.r.b) && !(HIDEL && arLosing(x.r))), shown = AR2.more ? list : list.slice(0, 8);
+  return bgHtml() + atPanelHtml() + `<div class="card"><div class="seg sm" style="flex-wrap:wrap">${chips}</div><button class="full mt" data-hl="1">${HIDEL ? fmtT(t('hlOn'), {n:nl}) : t('hlBtn')}</button><div class="note">${t('hlNote')}</div>${arFilters()}</div>` + shown.map(x => arBotCard(x.r, x.k)).join('')
     + (list.length > 8 ? `<button class="full" data-ar="more" data-v="${AR2.more ? 0 : 1}">${t(AR2.more ? 'arShowTop' : 'arShowAll')}</button>` : '')
     + `<button class="full mt" id="arReset">${t('arReset')}</button>`;
 }
@@ -5212,7 +5269,7 @@ async function brkLoad(){
       }
       rows.push(row);
     }
-    BRK.rows = rows; BRK.ts = Date.now();
+    BRK.rows = rows; BRK.ts = Date.now(); try{ sbLog(rows); sbSettle(); }catch(e){}
   }catch(e){ BRK.err = true; }
   BRK.busy = false; if (S.tab === 'brk') renderBrk();
 }
@@ -5246,7 +5303,7 @@ function brkProbRow(lbl, lvl, spot, tf, red, up){
   return hs ? fmtT(t('brkProbRow'), {lbl, m:m.toFixed(0), p:hs.p.toFixed(0), k:hs.k, n:hs.n}) : fmtT(t('brkProbRowM'), {lbl, m:m.toFixed(0)});
 }
 function brkSvg(o, h, l, c, spot, lvl, w, hh){
-  w = w || 54; hh = hh || 96; const lo = Math.min(l, spot, lvl || l), hi = Math.max(h, spot, lvl || h), pad = 6, Y = v => pad + (hi - v)/(hi - lo || 1)*(hh - 2*pad), red = c < o, col = red ? '#e5534b' : '#2da44e', x = w/2;
+  w = w || 54; hh = hh || 96; const rg = (h - l) || Math.abs(h)*0.001 || 1, lo = l - rg*0.6, hi = h + rg*0.6, pad = 6, Y = v => pad + (hi - Math.max(lo, Math.min(hi, v)))/(hi - lo)*(hh - 2*pad), red = c < o, col = red ? '#e5534b' : '#2da44e', x = w/2;
   let s = `<svg width="${w}" height="${hh}" viewBox="0 0 ${w} ${hh}" style="flex:none"><line x1="${x}" x2="${x}" y1="${Y(h)}" y2="${Y(l)}" stroke="${col}" stroke-width="2"/><rect x="${x - 9}" y="${Y(Math.max(o, c))}" width="18" height="${Math.max(2, Math.abs(Y(o) - Y(c)))}" fill="${col}"/>`;
   if (lvl) s += `<line x1="0" x2="${w}" y1="${Y(lvl)}" y2="${Y(lvl)}" stroke="#d29922" stroke-width="1.5" stroke-dasharray="3 3"/>`;
   s += `<line x1="0" x2="${w}" y1="${Y(spot)}" y2="${Y(spot)}" stroke="currentColor" stroke-width="1" opacity=".6"/></svg>`;
@@ -5273,7 +5330,7 @@ function renderBrk(){
   if (S.tab !== 'brk') return; if (typeof renderBrc === 'function') renderBrc(); const hs = $('brkH'); if (hs) hs.value = String(BRK.H); const box = $('brkOut'); if (!box) return;
   if (!BRK.rows){ box.innerHTML = `<div class="note">${BRK.err ? t('brkErr') : t('brkLoad')}</div>`; if (!BRK.busy && !BRK.err) brkLoad(); return; }
   const sp = BRK.rows.length ? BRK.rows[0].spot : 0;
-  box.innerHTML = `<div class="note" style="margin:0 0 8px">${fmtT(t('brkNow'), {s:brkF(sp)})}${BRK.busy ? ' · ' + t('brkLoad') : ''}${BRK.err ? ' · ' + t('brkErr') : ''}</div>` + BRK.rows.map(brkCard).join('') + `<div class="warnbox">${t('brkNote')}</div>`;
+  box.innerHTML = `<div class="note" style="margin:0 0 8px">${fmtT(t('brkNow'), {s:brkF(sp)})}${BRK.busy ? ' · ' + t('brkLoad') : ''}${BRK.err ? ' · ' + t('brkErr') : ''}</div>` + staleHtml() + brkAlertBox() + brkTable() + BRK.rows.map(brkCard).join('') + `<div class="warnbox">${t('brkNote')}</div>` + sbHtml();
 }
 document.addEventListener('click', ev => { const e = ev.target && ev.target.closest ? ev.target.closest('button') : null; if (e && e.id === 'brkGo') brkLoad(); });
 setInterval(() => { if (S.tab === 'brk' && !BRK.busy && Date.now() - BRK.ts > 60000) brkLoad(); }, 20000);
@@ -5331,6 +5388,192 @@ document.addEventListener('change', ev => { const e = ev.target; if (!e || !e.id
 document.addEventListener('click', ev => { const e = ev.target && ev.target.closest ? ev.target.closest('button') : null; if (e && e.id === 'brcGo') brcLoad(); });
 
 document.addEventListener('change', ev => { const e = ev.target; if (e && e.id === 'brkH'){ BRK.H = +e.value || 6; lsSet('brk:h', BRK.H); if (S.tab === 'brk'){ renderBrk(); renderBrc(); } } });
+// ================= v8.4: setup score, honesty scoreboard, stale-data banner, rule check, CSV =================
+const APP_T0 = Date.now(); let LASTOK = 0;
+const _setStatus0 = setStatus; setStatus = function(ok, msg){ if (ok) LASTOK = Date.now(); return _setStatus0(ok, msg); };
+function staleHtml(){
+  const ref = LASTOK || APP_T0, m = Math.floor((Date.now() - ref)/60000);
+  return (m >= 3 ? `<div class="warnbox">${fmtT(t('staleB'), {m})}</div>` : '') + (typeof svWarnHtml === 'function' ? svWarnHtml() : '');
+}
+// ---- setup score from history (and by hour / weekday) ----
+function ssStats(arr, tf, red, H, curD){
+  if (!arr || arr.length < 120) return null;
+  const m = Math.max(1, Math.round(H*3600/PER(tf)));
+  const run = (lo, hi) => { const r = {n:0, ok:0, hr:{}, dw:{}};
+    for (let i = 0; i < arr.length - m - 1; i++){
+      const c = arr[i]; if ((c.close < c.open) !== red) continue;
+      const d = red ? (c.high - c.close)/c.close : (c.close - c.low)/c.close; if (!(d > 0) || (curD > 0 && (d < curD*lo || d > curD*hi))) continue;
+      let brk = false; for (let j = i + 1; j <= i + m; j++){ if (red ? arr[j].high >= c.high : arr[j].low <= c.low){ brk = true; break; } }
+      const ist = new Date((c.time + 19800)*1000), hr = ist.getUTCHours(), dw = ist.getUTCDay();
+      r.n++; if (!brk) r.ok++;
+      (r.hr[hr] = r.hr[hr] || {n:0, ok:0}).n++; (r.dw[dw] = r.dw[dw] || {n:0, ok:0}).n++; if (!brk){ r.hr[hr].ok++; r.dw[dw].ok++; }
+    } return r; };
+  let r = run(0.5, 2); if (r.n < 25) r = run(0, 1e9); return r.n >= 20 ? r : null;
+}
+let SSL = {};
+function ssHtml(sg){
+  const tf = S.btcTf || S.tf, c = sg && sg.c; if (!c) return '';
+  if (!BRK.arr[tf]){ if (!SSL[tf]){ SSL[tf] = 1; brkArr(tf).then(() => { if (S.tab === 'today') renderToday(); }); } return `<div class="card"><div class="sec"><h2>${t('ssH')}</h2></div><div class="note">${t('ssLoad')}</div></div>`; }
+  const red = +c.close < +c.open, curD = red ? (+c.high - +c.close)/+c.close : (+c.close - +c.low)/+c.close, H = BRK.H, st = ssStats(BRK.arr[tf], tf, red, H, curD);
+  const tfn = {'5m':'5m', '15m':'15m', '1h':'1H', '4h':'4H', '1d':'1D'}[tf] || tf;
+  if (!st) return `<div class="card"><div class="sec"><h2>${t('ssH')}</h2></div><div class="note">${t('ssNone')}</div></div>`;
+  const sc = Math.round(st.ok/st.n*100), band = sc >= 75 ? 3 : sc >= 55 ? 2 : 1, col = band === 3 ? 'pos' : band === 2 ? 'warn' : 'neg';
+  const ist = new Date(Date.now() + 19800000), hr = ist.getUTCHours(), dw = ist.getUTCDay(), hs = st.hr[hr], ds = st.dw[dw];
+  let h = `<div class="card"><div class="sec"><h2>${t('ssH')}</h2></div><div style="font-size:30px;font-weight:800" class="${col}">${sc}<small style="font-size:15px">/100 · ${t('ssBand' + band)}</small></div>`
+    + `<div class="mut sm">${fmtT(t('ssBasis'), {col:t(red ? 'ssRed' : 'ssGreen'), tf:tfn, n:st.n, k:st.ok, h:H, lvl:t(red ? 'ssHi' : 'ssLo')})}</div>`;
+  if (hs && hs.n >= 8 && ds && ds.n >= 8) h += `<div class="mut sm" style="margin-top:4px">${fmtT(t('ssNow'), {hr, n:hs.n, p:Math.round(hs.ok/hs.n*100), dw:t('dow' + dw), n2:ds.n, p2:Math.round(ds.ok/ds.n*100)})}</div>`;
+  const hrs = Object.keys(st.hr).map(Number).sort((a, b) => a - b).filter(k => st.hr[k].n >= 8), dws = [1, 2, 3, 4, 5, 6, 0].filter(k => st.dw[k] && st.dw[k].n >= 8);
+  h += `<details style="margin-top:6px"><summary>${t('ssDet')}</summary><div class="mut sm" style="margin-top:6px"><b>${t('ssHrH')}</b><br>${hrs.map(k => `${k}:00 → ${Math.round(st.hr[k].ok/st.hr[k].n*100)}%`).join(' · ')}</div>`
+    + `<div class="mut sm" style="margin-top:6px"><b>${t('ssDowH')}</b><br>${dws.map(k => `${t('dow' + k)} → ${Math.round(st.dw[k].ok/st.dw[k].n*100)}%`).join(' · ')}</div></details><div class="note">${t('ssNote')}</div></div>`;
+  return h;
+}
+// ---- scoreboard: when the app said X%, how often did it happen ----
+const SB = lsGet('brk:log', []);
+function sbLog(rows){
+  let ch = false;
+  rows.forEach(r => [['hi', r.h, true], ['lo', r.l, false]].forEach(([nm, lvl, up]) => {
+    const k = `${r.tf}|${r.time}|${BRK.H}|${nm}`, dist = Math.abs(lvl/r.spot - 1);
+    if (SB.some(x => x.k === k) || (up ? lvl <= r.spot : lvl >= r.spot) || dist > 0.2) return;
+    SB.push({k, ts:Math.floor(Date.now()/1000), lvl, up, H:BRK.H, p:+brkPModel(lvl, r.spot, BRK.H).toFixed(1), r:null}); ch = true;
+  }));
+  if (SB.length > 400) SB.splice(0, SB.length - 400);
+  if (ch) lsSet('brk:log', SB);
+}
+async function sbSettle(){
+  const now = Math.floor(Date.now()/1000), todo = SB.filter(x => x.r === null && now >= x.ts + x.H*3600 + 300).slice(0, 3);
+  for (const x of todo){
+    try{
+      const j = await api(`/v2/history/candles?resolution=15m&symbol=BTCUSD&start=${x.ts}&end=${x.ts + x.H*3600}`);
+      const a = (j.result || []).filter(c => c.time >= x.ts - 900); if (a.length < Math.max(2, x.H*2)) continue;
+      x.r = a.some(c => x.up ? +c.high >= x.lvl : +c.low <= x.lvl) ? 1 : 0;
+    }catch(e){}
+  }
+  if (todo.length) lsSet('brk:log', SB);
+}
+function sbHtml(){
+  const done = SB.filter(x => x.r !== null), pend = SB.length - done.length, B = [[0, 20], [20, 40], [40, 60], [60, 80], [80, 101]];
+  const rows = B.map(([a, b]) => { const g = done.filter(x => x.p >= a && x.p < b); return g.length >= 3 ? fmtT(t('sbRow'), {a:Math.round(g.reduce((s, x) => s + x.p, 0)/g.length), b:Math.round(g.reduce((s, x) => s + x.r, 0)/g.length*100), n:g.length}) : null; }).filter(Boolean);
+  return `<div class="card"><div class="sec"><h2>${t('sbH')}</h2></div>${rows.length ? rows.map(r => `<div class="mut sm">${r}</div>`).join('') + `<div class="note">${t('sbNote')}</div>` : `<div class="note">${t('sbNone')}</div>`}${pend ? `<div class="note">${fmtT(t('sbPend'), {n:pend})}</div>` : ''}</div>`;
+}
+// ---- rule check from the journal ----
+function ruleHtml(){
+  const L = JR.list.slice(-30); if (L.length < 3) return '';
+  const a = L.filter(j => j.dir === 'S' && !(j.sl > 0)).length, b = L.filter(j => /override/i.test(j.note || '')).length;
+  return `<div class="card"><div class="sec"><h2>${fmtT(t('ruleH'), {n:L.length})}</h2></div>` + (a || b ? `<div class="mut sm">${fmtT(t('ruleRow'), {a, b})}</div><div class="note">${t('ruleTip')}</div>` : `<div class="note">${t('ruleGood')}</div>`) + `</div>`;
+}
+// ---- journal CSV ----
+function jrCsv(){
+  const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"', hd = ['id', 'time', 'symbol', 'dir', 'lots', 'entry', 'exit', 'sl', 'note'];
+  const rows = JR.list.map(j => [j.id, new Date(j.ts).toISOString(), j.sym, j.dir, j.lots, j.entry, j.exit, j.sl, j.note].map(q).join(','));
+  const csv = '\ufeff' + hd.join(',') + '\n' + rows.join('\n');
+  try{ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'})); a.download = 'journal.csv'; document.body.appendChild(a); a.click(); a.remove(); }catch(e){}
+  return csv;
+}
+document.addEventListener('click', ev => { const e = ev.target && ev.target.closest ? ev.target.closest('button') : null; if (e && e.id === 'jrCsv') jrCsv(); });
+setInterval(() => { if (SB.length) sbSettle(); }, 120000);
+// ================= v8.5: IV vs realized, strike suggester, bot consensus, hide losing bots, net P&L =================
+const IVH = lsGet('iv:hist', []);
+function ivLog(){
+  try{ const v = brkSigma(); if (!(v > 0.1 && v < 4)) return; const now = Math.floor(Date.now()/1000), last = IVH.length ? IVH[IVH.length - 1][0] : 0;
+    if (now - last >= 3600){ IVH.push([now, +v.toFixed(4)]); if (IVH.length > 800) IVH.splice(0, IVH.length - 800); lsSet('iv:hist', IVH); } }catch(e){}
+}
+function realizedVol(arr, n){
+  if (!arr || arr.length < n + 2) return null; const a = arr.slice(-n - 1), r = []; for (let i = 1; i < a.length; i++) r.push(Math.log(a[i].close/a[i - 1].close));
+  const mu = r.reduce((s, x) => s + x, 0)/r.length, v = r.reduce((s, x) => s + (x - mu)*(x - mu), 0)/(r.length - 1); return Math.sqrt(v*8760);
+}
+let IVL = 0;
+function ivHtml(){
+  if (!S.spot) return '';
+  if (!BRK.arr['1h']){ if (!IVL){ IVL = 1; brkArr('1h').then(() => { if (S.tab === 'today') renderToday(); }); } return `<div class="card"><div class="sec"><h2>${t('ivH')}</h2></div><div class="note">${t('ivLoad')}</div></div>`; }
+  ivLog(); const iv = brkSigma(), rv = realizedVol(BRK.arr['1h'], 168); if (!rv) return '';
+  const ratio = iv/rv, k = ratio > 1.15 ? 'ivRich' : ratio < 0.9 ? 'ivCheap' : 'ivFair', cl = k === 'ivRich' ? 'pos' : k === 'ivCheap' ? 'neg' : 'warn';
+  const n = IVH.length, rank = n >= 24 ? Math.round(IVH.filter(x => x[1] < iv).length/n*100) : null;
+  return `<div class="card"><div class="sec"><h2>${t('ivH')}</h2></div><div class="mut sm">${fmtT(t('ivRow'), {iv:(iv*100).toFixed(0), rv:(rv*100).toFixed(0)})}</div><div class="${cl}" style="font-weight:700;margin:4px 0">${t(k)}</div>`
+    + `<div class="note">${rank !== null ? fmtT(t('ivRank'), {n, r:rank}) : fmtT(t('ivRankNone'), {n})}</div></div>`;
+}
+// ---- strike suggester that fits the budget ----
+function sgList(sg){
+  const sp = S.spot, ex = expKeys().find(e => (parseExp(e) - Date.now())/3600000 >= 12); if (!sp || !ex || !S.exp[ex]) return null;
+  const ty = sg.side, all = S.exp[ex][ty] || [], mpl = marginPerLot()*2, cap = reCap(), H = BRK.H, T = (parseExp(ex) - Date.now())/3600000/8760;
+  const rows = all.map(o => { const tk = S.tick[o.symbol], mk = tk ? +tk.mark_price : 0, otm = (ty === 'C' ? o.strike/sp - 1 : 1 - o.strike/sp)*100;
+    if (!(mk > 0) || otm < 1.5 || otm > 8) return null; const pt = brkPModel(o.strike, sp, H); return {o, mk, otm, pt, sc:mk*(1 - pt/100)}; }).filter(Boolean).sort((a, b) => b.sc - a.sc).slice(0, 3);
+  return {ex, ty, rows, mpl, cap, H, fit:mpl > 0 ? Math.floor(cap/mpl + 1e-9) : 0};
+}
+function sgHtml(sg){
+  if (!sg || !(reCap() > 0)) return ''; const L = sgList(sg); if (!L || !L.rows.length) return `<div class="card"><div class="sec"><h2>${t('sgH')}</h2></div><div class="note">${t('sgNone')}</div></div>`;
+  const fx = N('fx') || 90, hd = t('sgCol').split('|');
+  return `<div class="card"><div class="sec"><h2>${t('sgH')}</h2></div><div class="mut sm">${fmtT(t('sgInfo'), {sd:L.ty === 'C' ? 'CALL' : 'PUT', ex:L.ex, h:L.H, mg:L.mpl.toFixed(1), mi:Math.round(L.mpl*fx)})}</div>`
+    + `<table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:6px"><tr style="text-align:left;opacity:.7"><th>${hd[0]}</th><th>${hd[1]}</th><th>${hd[2]}</th><th>${hd[3]}</th></tr>`
+    + L.rows.map(r => `<tr style="border-top:1px solid rgba(128,128,128,.25)"><td><b>${brkF(r.o.strike)}</b></td><td>${r.otm.toFixed(1)}%</td><td>$${(r.mk*CS).toFixed(3)}/${lotWord()}</td><td>${r.pt.toFixed(0)}%</td></tr>`).join('') + `</table>`
+    + `<div class="${L.fit >= 1 ? 'note' : 'warnbox'}" style="margin-top:6px">${L.fit >= 1 ? fmtT(t('sgFit'), {n:L.fit}) : fmtT(t('sgNoFit'), {b:Math.round(L.cap*fx), mi:Math.round(L.mpl*fx)})}</div><div class="note">${t('sgNote')}</div></div>`;
+}
+// ---- bot consensus ----
+function botSays(b, r){
+  if (b.tf !== r.tf) return null; const red = r.red; if (b.side === 'red' && !red || b.side === 'green' && red) return null;
+  if (b.minB && Math.abs(r.c - r.o)/r.o*100 < b.minB) return null;
+  if (b.src === 'both' && !(r.opt && r.opt.c < r.opt.o)) return null; return red ? 'C' : 'P';
+}
+let CNL = 0;
+function cnHtml(){
+  if (!BRK.rows){ if (!CNL && !BRK.busy){ CNL = 1; brkLoad().then(() => { if (S.tab === 'today') renderToday(); }); } return `<div class="card"><div class="sec"><h2>${t('cnH')}</h2></div><div class="note">${t('cnLoad')}</div></div>`; }
+  let c = 0, p = 0, n = 0; ARB.forEach(b => { const r = BRK.rows.find(x => x.tf === b.tf); if (!r) return; n++; const s = botSays(b, r); if (s === 'C') c++; else if (s === 'P') p++; });
+  return `<div class="card"><div class="sec"><h2>${t('cnH')}</h2></div>` + (c + p ? `<div class="mut sm">${fmtT(t('cnRow'), {m:c + p, n, c, p})}</div>` : `<div class="note">${t('cnNone')}</div>`) + `<div class="note">${t('cnNote')}</div></div>`;
+}
+// ---- hide chronically losing bots ----
+let HIDEL = lsGet('arena:hideL', false);
+const arLosing = r => !r.b.evo && r.st.n >= 20 && r.st.pnl < 0;
+document.addEventListener('click', ev => { const e = ev.target && ev.target.closest ? ev.target.closest('button') : null; if (e && e.dataset && e.dataset.hl){ HIDEL = !HIDEL; lsSet('arena:hideL', HIDEL); renderArena(); } });
+// ---- journal net P&L after fees ----
+function jrNet(j){
+  const g = jrPnl(j); if (g === null) return null; const sp = S.spot || 60000, fee = arFee(sp, j.entry, 0, false)*j.lots, spr = liveSpread()/2*(j.entry + j.exit)*CS*j.lots;
+  return {g, fee, spr, net:g - fee - spr};
+}
+function jrNetHtml(){
+  const c = JR.list.filter(j => j.exit != null).map(jrNet).filter(Boolean); if (!c.length) return '';
+  const s = k => c.reduce((a, x) => a + x[k], 0), fx = N('fx') || 90, net = s('net');
+  return `<div class="card"><div class="sec"><h2>${t('jnH')}</h2></div><div class="mut sm">${fmtT(t('jnRow'), {c:cls(net), n:usd(net), ni:Math.round(net*fx), g:usd(s('g')), f:usd(-s('fee')), s:usd(-s('spr'))})}</div><div class="note">${t('jnNote')}</div></div>`;
+}
+const _renderJournal0 = renderJournal; renderJournal = function(){ _renderJournal0(); const b = $('jrNet'); if (b && S.tab === 'journal') b.innerHTML = jrNetHtml(); };
+// ================= v8.6: all-timeframes table, level alert, report card, bots vs you, server warning =================
+const BAL = {on:lsGet('brk:al', false), fired:{}};
+function brkTable(){
+  if (!BRK.rows || !BRK.rows.length) return ''; const hd = t('btCol').split('|');
+  return `<div class="card"><div class="sec"><h2>${t('btH')}</h2></div><div class="mut sm">${t('btSide')}</div><table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:4px"><tr style="text-align:left;opacity:.7"><th>${hd[0]}</th><th>${hd[1]}</th><th>${hd[2]}</th><th>${hd[3]}</th></tr>`
+    + BRK.rows.map(r => { const up = r.red, m = brkPModel(r.lvl, r.spot, BRK.H), hs = brkPHist(BRK.arr[r.tf], r.tf, r.red, up, r.lvl, r.spot, BRK.H), broken = up ? r.spot >= r.lvl : r.spot <= r.lvl;
+      return `<tr style="border-top:1px solid rgba(128,128,128,.25)"><td>${r.red ? '🔴' : '🟢'} <b>${{'5m':'5m', '15m':'15m', '1h':'1H', '4h':'4H', '1d':'1D'}[r.tf]}</b></td><td>${brkF(r.lvl)}</td><td>${broken ? '✔' : (r.pct >= 0 ? '+' : '−') + Math.abs(r.pct).toFixed(2) + '%'}</td><td>${broken ? '–' : Math.round(m) + '%' + (hs ? ' <small>/ ' + Math.round(hs.p) + '%</small>' : '')}</td></tr>`; }).join('') + `</table></div>`;
+}
+function brkAlertBox(){ return `<label class="cb mt" style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="brkAl" ${BAL.on ? 'checked' : ''} style="width:22px;height:22px"> <span>${t('alOn')}</span></label>`; }
+document.addEventListener('change', ev => { if (ev.target && ev.target.id === 'brkAl'){ BAL.on = ev.target.checked; lsSet('brk:al', BAL.on); if (BAL.on) { try{ permText && Notification && Notification.requestPermission && Notification.requestPermission(); }catch(e){} brkLoad(); } } });
+function brkAlertCheck(){
+  if (!BAL.on || !BRK.rows || !S.spot) return 0; let n = 0;
+  BRK.rows.forEach(r => { const up = r.red, broken = up ? S.spot >= r.lvl : S.spot <= r.lvl, d = Math.abs(r.lvl/S.spot - 1)*100, k = r.tf + '|' + r.time;
+    if (broken || d > 0.3 || BAL.fired[k]) return; BAL.fired[k] = 1; n++;
+    const body = fmtT(t('alB'), {tf:{'5m':'5m', '15m':'15m', '1h':'1H', '4h':'4H', '1d':'1D'}[r.tf], lvl:t(r.red ? 'alHi' : 'alLo'), v:brkF(r.lvl), d:d.toFixed(2), s:brkF(S.spot)});
+    try{ beep(); notify(t('alT'), body); }catch(e){} try{ toast(body); }catch(e){} });
+  return n;
+}
+setInterval(() => { if (BAL.on && !BRK.busy && Date.now() - BRK.ts > 120000) brkLoad(); brkAlertCheck(); }, 30000);
+// ---- report card + bots vs you (journal) ----
+function holdTxt(ms){ const m = Math.max(0, Math.round(ms/60000)); return m >= 60 ? Math.floor(m/60) + 'h ' + (m % 60) + 'm' : m + 'm'; }
+function rcHtml(){
+  const c = JR.list.filter(j => j.exit != null && j.closedTs).sort((a, b) => b.closedTs - a.closedTs)[0]; if (!c) return '';
+  const nt = jrNet(c), fx = N('fx') || 90, noSl = c.dir === 'S' && !(c.sl > 0), ov = /override/i.test(c.note || '');
+  const slTxt = c.dir !== 'S' ? '' : noSl ? t('rcNoSl') : c.exit >= c.sl ? fmtT(t('rcSlHit'), {s:f2(c.sl)}) : fmtT(t('rcSlOk'), {s:f2(c.sl)});
+  return `<div class="card"><div class="sec"><h2>${t('rcH')}</h2></div><div class="mut sm"><b>${c.sym}</b></div><div class="mut sm">${fmtT(t('rc1'), {c:cls(nt.net), n:usd(nt.net), g:usd(nt.g)})}</div>`
+    + `<div class="mut sm">${fmtT(t('rc2'), {h:holdTxt(c.closedTs - c.ts), e:f2(c.entry), x:f2(c.exit), sl:slTxt})}</div>`
+    + `<div class="mut sm">${noSl || ov ? fmtT(t('rc3Bad'), {w:t(noSl && ov ? 'rcWBoth' : noSl ? 'rcWSl' : 'rcWOv')}) : t('rc3Good')}</div></div>`;
+}
+function pvHtml(){
+  const L = JR.list.filter(j => j.exit != null).slice(-30); if (L.length < 3) return '';
+  const pn = L.map(jrPnl), w = Math.round(pn.filter(v => v > 0).length/pn.length*100), tot = pn.reduce((a, b) => a + b, 0);
+  let b = `<div class="note">${t('pvNone')}</div>`;
+  if (ARN.loaded){ const top = arRows().filter(r => r.st.n >= 10 && r.score > -Infinity).slice(0, 5);
+    if (top.length) b = `<div class="mut sm">${fmtT(t('pvBots'), {k:top.length, w:Math.round(top.reduce((s, r) => s + r.st.win, 0)/top.length), p:usd(top.reduce((s, r) => s + r.pnl1, 0)/top.length)})}</div><div class="note">${t('pvNote')}</div>`; }
+  return `<div class="card"><div class="sec"><h2>${t('pvH')}</h2></div><div class="mut sm">${fmtT(t('pvYou'), {n:L.length, w, p:usd(tot)})}</div>${b}</div>`;
+}
+{ const _j = renderJournal; renderJournal = function(){ _j(); const b = $('jrNet'); if (b && S.tab === 'journal') b.innerHTML = rcHtml() + pvHtml() + jrNetHtml(); }; }
+// ---- server health warning on Today ----
+function svWarnHtml(){ if (!BG.st || !BG.st.ok) return ''; const m = Math.round((Date.now() - BG.st.ts)/60000); return m > 90 ? `<div class="warnbox">${fmtT(t('svW'), {m})}</div>` : ''; }
 
 
 // ---------- settings (auto-save) ----------
