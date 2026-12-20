@@ -1948,6 +1948,36 @@ Object.assign(I18N.en, {
   pvH:'Bots vs your trades', pvYou:'You (last {n} trades): win rate <b>{w}%</b> · total {p}', pvBots:'Top {k} bots (paper): win rate <b>{w}%</b> · average per lot {p}', pvNone:'Bot history not loaded yet. Open the Arena tab once.', pvNote:'A big gap means you are drifting from the bots\' rule, or the bots\' history looks better than it will be live (old data).',
   svW:'⚠ The background-bot server looks stopped for {m} minutes. Check GitHub → Actions.'
 });
+Object.assign(I18N.mr, {
+  avH:'टाळायचे दिवस', avL:'तारखा (YYYY-MM-DD, स्वल्पविरामाने)', avPh:'2026-12-25, 2027-01-01', avSave:'सेव्ह करा', avToday:'⚠ आज तुम्ही "टाळायचा दिवस" म्हणून चिन्हांकित केला आहे ({d}). आज नवा ट्रेड घेऊ नका.', avTomorrow:'उद्या ({d}) टाळायचा दिवस आहे.', avNote:'बातम्यांचे दिवस (उदा. Fed, CPI) तुम्ही स्वतः इथे टाका. ॲपला बातम्या आपोआप मिळत नाहीत.', avSaved:'सेव्ह झालं',
+  mrH:'या महिन्याचा रिपोर्ट', mrRow:'ट्रेड्स <b>{n}</b> · विजय <b>{w}%</b> · फी नंतर निव्वळ <b class="{c}">{p}</b> (₹{pi})', mrBest:'सर्वात चांगला दिवस: {d} ({p})', mrWorst:'सर्वात वाईट दिवस: {d} ({p})', mrNone:'या महिन्यात अजून बंद ट्रेड्स नाहीत.',
+  ex_ss:'इतिहासात अशाच कॅन्डल्सनंतर SL ची लेव्हल किती वेळा तुटली नाही, त्याचा टक्का. 100 जवळ म्हणजे SL क्वचित तुटला, 0 जवळ म्हणजे वारंवार तुटला. हमी नाही.',
+  ex_iv:'IV म्हणजे बाजाराला अपेक्षित हालचाल. प्रत्यक्ष हालचालीपेक्षा IV जास्त असेल तर ऑप्शन महाग, म्हणजे विक्रेत्याला जास्त प्रीमियम मिळतो.',
+  ex_sg:'तुमच्या बजेटमध्ये बसणाऱ्या स्ट्राईक्सची यादी. जास्त प्रीमियम आणि कमी शक्यता (स्ट्राईक गाठण्याची) असलेले वर येतात.',
+  ex_cn:'किती बॉट्स आत्ताच्या शेवटच्या बंद कॅन्डलवरून Sell म्हणत आहेत. जास्त एकमत म्हणजे सेटअप मजबूत, पण हमी नाही.',
+  ex_sb:'ॲपने दिलेली शक्यता खरी ठरते का, याची तपासणी. 30% सांगितलेल्या गोष्टी प्रत्यक्षात सुमारे 30% वेळा घडल्या तर मॉडेल प्रामाणिक.',
+  ex_jn:'सरळ नफ्यातून Delta ची फी, GST आणि स्प्रेड वजा केल्यावर खरा नफा.',
+  ex_mr:'या कॅलेंडर महिन्यात बंद केलेल्या ट्रेड्सचा सारांश, फी नंतर.'
+});
+Object.assign(I18N.en, {
+  avH:'Days to avoid', avL:'Dates (YYYY-MM-DD, comma separated)', avPh:'2026-12-25, 2027-01-01', avSave:'Save', avToday:'⚠ You marked today as a day to avoid ({d}). Do not take a new trade today.', avTomorrow:'Tomorrow ({d}) is a day to avoid.', avNote:'Add news days (Fed, CPI...) yourself. The app does not get news automatically.', avSaved:'Saved',
+  mrH:'This month\'s report', mrRow:'Trades <b>{n}</b> · win rate <b>{w}%</b> · net after fees <b class="{c}">{p}</b> (₹{pi})', mrBest:'Best day: {d} ({p})', mrWorst:'Worst day: {d} ({p})', mrNone:'No closed trades this month yet.',
+  ex_ss:'How often, in history, the SL level was NOT broken after similar candles. Near 100 means it rarely broke, near 0 means it broke often. Not a guarantee.',
+  ex_iv:'IV is the movement the market expects. If IV is above actual movement, options are rich: sellers collect more premium.',
+  ex_sg:'Strikes that fit your budget. Higher premium and a lower chance of being reached rank first.',
+  ex_cn:'How many bots say Sell from the latest closed candle. More agreement means a stronger setup, but no guarantee.',
+  ex_sb:'Checks whether the app\'s chances come true. If things it called 30% happened about 30% of the time, the model is honest.',
+  ex_jn:'Gross profit minus Delta fees, GST and spread: the real profit.',
+  ex_mr:'Summary of trades closed this calendar month, after fees.'
+});
+Object.assign(I18N.mr, {
+  rc4Up:'मागील {n} ट्रेड्सच्या सरासरी निव्वळ ({a}) पेक्षा हा ट्रेड चांगला.', rc4Dn:'मागील {n} ट्रेड्सच्या सरासरी निव्वळ ({a}) पेक्षा हा ट्रेड कमकुवत.',
+  chH:'BTC आणि लेव्हल रेषा', chNow:'आत्ता', chNote:'मुख्य रेषा: 4H बंद भाव. हिरवी/लाल तुटक रेषा: 4H आणि 1D कॅन्डलची सेल लेव्हल. निळी रेषा: आत्ताचा भाव.'
+});
+Object.assign(I18N.en, {
+  rc4Up:'Better than the average net ({a}) of your previous {n} trades.', rc4Dn:'Weaker than the average net ({a}) of your previous {n} trades.',
+  chH:'BTC and level lines', chNow:'Now', chNote:'Main line: 4H closes. Green/red dashed lines: sell level of the 4H and 1D candle. Blue line: current price.'
+});
 
 // ---------- helpers ----------
 const VIEWS = ['today','brk','orders','ruin','proof','payoff','arena','dash','trade','decay','cdl','risk','otm','test','journal','data'];
@@ -3716,7 +3746,7 @@ function renderToday(){
   document.querySelectorAll('#tdTf button').forEach(b => b.classList.toggle('on', b.dataset.tf === S.tf));
   const sg = tdSignal(), tf = (S.btcTf || S.tf).toUpperCase(), L = Math.max(1, Math.floor(N('lots')) || 1);
   const li = limInfo();
-  let h = (typeof staleHtml === 'function' ? staleHtml() : '') + (li && li.k !== 'limOk' ? li.html : '');
+  let h = (typeof avWarnHtml === 'function' ? avWarnHtml() : '') + (typeof staleHtml === 'function' ? staleHtml() : '') + (li && li.k !== 'limOk' ? li.html : '');
   if (!sg){ box.innerHTML = h + `<div class="note">${t('tdWaitData')}</div>`; return; }
   const sdName = sg.side === 'C' ? 'CALL' : 'PUT';
   const cch = sg.c.open > 0 ? (sg.c.close/sg.c.open - 1)*100 : 0, och = N('oo') > 0 ? (N('oc')/N('oo') - 1)*100 : 0;
@@ -5419,7 +5449,7 @@ function ssHtml(sg){
   if (!st) return `<div class="card"><div class="sec"><h2>${t('ssH')}</h2></div><div class="note">${t('ssNone')}</div></div>`;
   const sc = Math.round(st.ok/st.n*100), band = sc >= 75 ? 3 : sc >= 55 ? 2 : 1, col = band === 3 ? 'pos' : band === 2 ? 'warn' : 'neg';
   const ist = new Date(Date.now() + 19800000), hr = ist.getUTCHours(), dw = ist.getUTCDay(), hs = st.hr[hr], ds = st.dw[dw];
-  let h = `<div class="card"><div class="sec"><h2>${t('ssH')}</h2></div><div style="font-size:30px;font-weight:800" class="${col}">${sc}<small style="font-size:15px">/100 · ${t('ssBand' + band)}</small></div>`
+  let h = `<div class="card"><div class="sec"><h2>${t('ssH')} ${exI('ss')}</h2></div><div style="font-size:30px;font-weight:800" class="${col}">${sc}<small style="font-size:15px">/100 · ${t('ssBand' + band)}</small></div>`
     + `<div class="mut sm">${fmtT(t('ssBasis'), {col:t(red ? 'ssRed' : 'ssGreen'), tf:tfn, n:st.n, k:st.ok, h:H, lvl:t(red ? 'ssHi' : 'ssLo')})}</div>`;
   if (hs && hs.n >= 8 && ds && ds.n >= 8) h += `<div class="mut sm" style="margin-top:4px">${fmtT(t('ssNow'), {hr, n:hs.n, p:Math.round(hs.ok/hs.n*100), dw:t('dow' + dw), n2:ds.n, p2:Math.round(ds.ok/ds.n*100)})}</div>`;
   const hrs = Object.keys(st.hr).map(Number).sort((a, b) => a - b).filter(k => st.hr[k].n >= 8), dws = [1, 2, 3, 4, 5, 6, 0].filter(k => st.dw[k] && st.dw[k].n >= 8);
@@ -5453,7 +5483,7 @@ async function sbSettle(){
 function sbHtml(){
   const done = SB.filter(x => x.r !== null), pend = SB.length - done.length, B = [[0, 20], [20, 40], [40, 60], [60, 80], [80, 101]];
   const rows = B.map(([a, b]) => { const g = done.filter(x => x.p >= a && x.p < b); return g.length >= 3 ? fmtT(t('sbRow'), {a:Math.round(g.reduce((s, x) => s + x.p, 0)/g.length), b:Math.round(g.reduce((s, x) => s + x.r, 0)/g.length*100), n:g.length}) : null; }).filter(Boolean);
-  return `<div class="card"><div class="sec"><h2>${t('sbH')}</h2></div>${rows.length ? rows.map(r => `<div class="mut sm">${r}</div>`).join('') + `<div class="note">${t('sbNote')}</div>` : `<div class="note">${t('sbNone')}</div>`}${pend ? `<div class="note">${fmtT(t('sbPend'), {n:pend})}</div>` : ''}</div>`;
+  return `<div class="card"><div class="sec"><h2>${t('sbH')} ${exI('sb')}</h2></div>${rows.length ? rows.map(r => `<div class="mut sm">${r}</div>`).join('') + `<div class="note">${t('sbNote')}</div>` : `<div class="note">${t('sbNone')}</div>`}${pend ? `<div class="note">${fmtT(t('sbPend'), {n:pend})}</div>` : ''}</div>`;
 }
 // ---- rule check from the journal ----
 function ruleHtml(){
@@ -5488,7 +5518,7 @@ function ivHtml(){
   ivLog(); const iv = brkSigma(), rv = realizedVol(BRK.arr['1h'], 168); if (!rv) return '';
   const ratio = iv/rv, k = ratio > 1.15 ? 'ivRich' : ratio < 0.9 ? 'ivCheap' : 'ivFair', cl = k === 'ivRich' ? 'pos' : k === 'ivCheap' ? 'neg' : 'warn';
   const n = IVH.length, rank = n >= 24 ? Math.round(IVH.filter(x => x[1] < iv).length/n*100) : null;
-  return `<div class="card"><div class="sec"><h2>${t('ivH')}</h2></div><div class="mut sm">${fmtT(t('ivRow'), {iv:(iv*100).toFixed(0), rv:(rv*100).toFixed(0)})}</div><div class="${cl}" style="font-weight:700;margin:4px 0">${t(k)}</div>`
+  return `<div class="card"><div class="sec"><h2>${t('ivH')} ${exI('iv')}</h2></div><div class="mut sm">${fmtT(t('ivRow'), {iv:(iv*100).toFixed(0), rv:(rv*100).toFixed(0)})}</div><div class="${cl}" style="font-weight:700;margin:4px 0">${t(k)}</div>`
     + `<div class="note">${rank !== null ? fmtT(t('ivRank'), {n, r:rank}) : fmtT(t('ivRankNone'), {n})}</div></div>`;
 }
 // ---- strike suggester that fits the budget ----
@@ -5502,7 +5532,7 @@ function sgList(sg){
 function sgHtml(sg){
   if (!sg || !(reCap() > 0)) return ''; const L = sgList(sg); if (!L || !L.rows.length) return `<div class="card"><div class="sec"><h2>${t('sgH')}</h2></div><div class="note">${t('sgNone')}</div></div>`;
   const fx = N('fx') || 90, hd = t('sgCol').split('|');
-  return `<div class="card"><div class="sec"><h2>${t('sgH')}</h2></div><div class="mut sm">${fmtT(t('sgInfo'), {sd:L.ty === 'C' ? 'CALL' : 'PUT', ex:L.ex, h:L.H, mg:L.mpl.toFixed(1), mi:Math.round(L.mpl*fx)})}</div>`
+  return `<div class="card"><div class="sec"><h2>${t('sgH')} ${exI('sg')}</h2></div><div class="mut sm">${fmtT(t('sgInfo'), {sd:L.ty === 'C' ? 'CALL' : 'PUT', ex:L.ex, h:L.H, mg:L.mpl.toFixed(1), mi:Math.round(L.mpl*fx)})}</div>`
     + `<table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:6px"><tr style="text-align:left;opacity:.7"><th>${hd[0]}</th><th>${hd[1]}</th><th>${hd[2]}</th><th>${hd[3]}</th></tr>`
     + L.rows.map(r => `<tr style="border-top:1px solid rgba(128,128,128,.25)"><td><b>${brkF(r.o.strike)}</b></td><td>${r.otm.toFixed(1)}%</td><td>$${(r.mk*CS).toFixed(3)}/${lotWord()}</td><td>${r.pt.toFixed(0)}%</td></tr>`).join('') + `</table>`
     + `<div class="${L.fit >= 1 ? 'note' : 'warnbox'}" style="margin-top:6px">${L.fit >= 1 ? fmtT(t('sgFit'), {n:L.fit}) : fmtT(t('sgNoFit'), {b:Math.round(L.cap*fx), mi:Math.round(L.mpl*fx)})}</div><div class="note">${t('sgNote')}</div></div>`;
@@ -5517,7 +5547,7 @@ let CNL = 0;
 function cnHtml(){
   if (!BRK.rows){ if (!CNL && !BRK.busy){ CNL = 1; brkLoad().then(() => { if (S.tab === 'today') renderToday(); }); } return `<div class="card"><div class="sec"><h2>${t('cnH')}</h2></div><div class="note">${t('cnLoad')}</div></div>`; }
   let c = 0, p = 0, n = 0; ARB.forEach(b => { const r = BRK.rows.find(x => x.tf === b.tf); if (!r) return; n++; const s = botSays(b, r); if (s === 'C') c++; else if (s === 'P') p++; });
-  return `<div class="card"><div class="sec"><h2>${t('cnH')}</h2></div>` + (c + p ? `<div class="mut sm">${fmtT(t('cnRow'), {m:c + p, n, c, p})}</div>` : `<div class="note">${t('cnNone')}</div>`) + `<div class="note">${t('cnNote')}</div></div>`;
+  return `<div class="card"><div class="sec"><h2>${t('cnH')} ${exI('cn')}</h2></div>` + (c + p ? `<div class="mut sm">${fmtT(t('cnRow'), {m:c + p, n, c, p})}</div>` : `<div class="note">${t('cnNone')}</div>`) + `<div class="note">${t('cnNote')}</div></div>`;
 }
 // ---- hide chronically losing bots ----
 let HIDEL = lsGet('arena:hideL', false);
@@ -5531,7 +5561,7 @@ function jrNet(j){
 function jrNetHtml(){
   const c = JR.list.filter(j => j.exit != null).map(jrNet).filter(Boolean); if (!c.length) return '';
   const s = k => c.reduce((a, x) => a + x[k], 0), fx = N('fx') || 90, net = s('net');
-  return `<div class="card"><div class="sec"><h2>${t('jnH')}</h2></div><div class="mut sm">${fmtT(t('jnRow'), {c:cls(net), n:usd(net), ni:Math.round(net*fx), g:usd(s('g')), f:usd(-s('fee')), s:usd(-s('spr'))})}</div><div class="note">${t('jnNote')}</div></div>`;
+  return `<div class="card"><div class="sec"><h2>${t('jnH')} ${exI('jn')}</h2></div><div class="mut sm">${fmtT(t('jnRow'), {c:cls(net), n:usd(net), ni:Math.round(net*fx), g:usd(s('g')), f:usd(-s('fee')), s:usd(-s('spr'))})}</div><div class="note">${t('jnNote')}</div></div>`;
 }
 const _renderJournal0 = renderJournal; renderJournal = function(){ _renderJournal0(); const b = $('jrNet'); if (b && S.tab === 'journal') b.innerHTML = jrNetHtml(); };
 // ================= v8.6: all-timeframes table, level alert, report card, bots vs you, server warning =================
@@ -5574,6 +5604,70 @@ function pvHtml(){
 { const _j = renderJournal; renderJournal = function(){ _j(); const b = $('jrNet'); if (b && S.tab === 'journal') b.innerHTML = rcHtml() + pvHtml() + jrNetHtml(); }; }
 // ---- server health warning on Today ----
 function svWarnHtml(){ if (!BG.st || !BG.st.ok) return ''; const m = Math.round((Date.now() - BG.st.ts)/60000); return m > 90 ? `<div class="warnbox">${fmtT(t('svW'), {m})}</div>` : ''; }
+// ================= v8.7: days to avoid, monthly report, tap-to-explain =================
+const AVD = lsGet('avoid:dates', '');
+function avList(){ return String(lsGet('avoid:dates', '')).split(/[,\s]+/).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x)); }
+const istDay = off => new Date(Date.now() + 19800000 + (off || 0)*86400000).toISOString().slice(0, 10);
+function avWarnHtml(){ const L = avList(), td = istDay(0), tm = istDay(1);
+  return L.includes(td) ? `<div class="warnbox">${fmtT(t('avToday'), {d:td})}</div>` : L.includes(tm) ? `<div class="note">${fmtT(t('avTomorrow'), {d:tm})}</div>` : ''; }
+function avCardHtml(){
+  return `<div class="card"><div class="sec"><h2>${t('avH')}</h2></div><label>${t('avL')}</label><input id="avIn" type="text" placeholder="${t('avPh')}" value="${String(lsGet('avoid:dates', '')).replace(/"/g, '')}"><button class="full mt" id="avSave">${t('avSave')}</button><div class="note">${t('avNote')}</div></div>`;
+}
+document.addEventListener('click', ev => { const e = ev.target && ev.target.closest ? ev.target.closest('button') : null; if (e && e.id === 'avSave'){ const v = $('avIn').value; lsSet('avoid:dates', String(v).split(/[,\s]+/).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x)).join(', ')); try{ toast(t('avSaved')); }catch(e2){} if (S.tab === 'today') renderToday(); } });
+// monthly report
+function mrHtml(){
+  const ym = istDay(0).slice(0, 7), C = JR.list.filter(j => j.exit != null && j.closedTs && new Date(j.closedTs + 19800000).toISOString().slice(0, 7) === ym);
+  const body = () => { if (!C.length) return `<div class="note">${t('mrNone')}</div>`;
+    const nets = C.map(j => ({d:new Date(j.closedTs + 19800000).toISOString().slice(0, 10), v:jrNet(j).net})), tot = nets.reduce((a, x) => a + x.v, 0), w = Math.round(nets.filter(x => x.v > 0).length/nets.length*100), day = {};
+    nets.forEach(x => day[x.d] = (day[x.d] || 0) + x.v); const ds = Object.keys(day).sort((a, b) => day[b] - day[a]), fx = N('fx') || 90;
+    return `<div class="mut sm">${fmtT(t('mrRow'), {n:C.length, w, c:cls(tot), p:usd(tot), pi:Math.round(tot*fx)})}</div><div class="mut sm">${fmtT(t('mrBest'), {d:ds[0], p:usd(day[ds[0]])})}</div><div class="mut sm">${fmtT(t('mrWorst'), {d:ds[ds.length - 1], p:usd(day[ds[ds.length - 1]])})}</div>`; };
+  return `<div class="card"><div class="sec"><h2>${t('mrH')} ${exI('mr')}</h2></div>${body()}</div>`;
+}
+// tap to explain
+const exI = k => `<span class="exi" data-ex="${k}" style="cursor:pointer;opacity:.7;padding:0 6px">ⓘ</span>`;
+document.addEventListener('click', ev => { const e = ev.target && ev.target.closest ? ev.target.closest('[data-ex]') : null; if (e){ try{ toast(t('ex_' + e.dataset.ex)); }catch(x){} } });
+{ const _j = renderJournal; renderJournal = function(){ _j(); const b = $('jrNet'); if (b && S.tab === 'journal') b.innerHTML = mrHtml() + b.innerHTML + avCardHtml(); }; }
+// ================= v8.8: real exit from Delta fills, report card vs earlier trades, level lines on a BTC chart =================
+// ---- #15: exit price from real Delta fills (read-only key) ----
+function dxFillExit(j, fills){
+  const want = j.dir === 'S' ? 'buy' : 'sell';
+  const F = (fills || []).filter(f => (f.product_symbol || (f.product && f.product.symbol)) === j.sym && String(f.side).toLowerCase() === want && +f.size > 0 && +f.price > 0 && (!f.created_at || !(Date.parse(f.created_at) < j.ts - 60000)));
+  if (!F.length) return null;
+  const sz = F.reduce((a, f) => a + (+f.size), 0); if (!(sz > 0)) return null;
+  const v = F.reduce((a, f) => a + (+f.size)*(+f.price), 0)/sz;
+  return isFinite(v) && v > 0 ? v : null;
+}
+async function dxFixExits(){
+  const P = JR.list.filter(x => x.src === 'delta' && x.exit != null && /≈ exit = last mark/.test(x.note || '')); if (!P.length) return 0;
+  const j = await dxFetch('/v2/fills', '?page_size=100'); let n = 0;
+  for (const p of P){ const v = dxFillExit(p, j && j.result); if (v){ p.exit = v; p.note = String(p.note).replace(' (≈ exit = last mark)', ' (exit = Delta fill)'); n++; } }
+  if (n){ jrSave(); renderJournal(); renderToday(); }
+  return n;
+}
+{ const _s = dxSync; dxSync = async function(){ await _s(); try{ if (!DX.busy && dxLoad().k) await dxFixExits(); }catch(e){} }; }
+
+// ---- #11: report card compared with the earlier trades ----
+function rcCompare(){
+  const L = JR.list.filter(j => j.exit != null && j.closedTs).sort((a, b) => a.closedTs - b.closedTs); if (L.length < 4) return null;
+  const last = L[L.length - 1], prev = L.slice(-11, -1), a = prev.reduce((s, j) => s + jrNet(j).net, 0)/prev.length, n = jrNet(last).net;
+  return {n:prev.length, a, better:n >= a};
+}
+{ const _rc = rcHtml; rcHtml = function(){ const h = _rc(); if (!h) return h; const c = rcCompare(); if (!c) return h;
+  return h.replace(/<\/div>$/, `<div class="mut sm">${fmtT(t(c.better ? 'rc4Up' : 'rc4Dn'), {n:c.n, a:usd(c.a)})}</div></div>`); }; }
+
+// ---- #10: BTC chart with level lines (Break levels tab) ----
+function brkChartHtml(){
+  const rows = (BRK.rows || []).filter(r => r.tf === '4h' || r.tf === '1d'), arr = BRK.arr && BRK.arr['4h'];
+  if (!rows.length || !arr || arr.length < 10) return '';
+  const A = arr.slice(-36), sp = rows[0].spot, W = 320, H = 150, P = 6;
+  const lv = rows.map(r => ({lbl:r.tf === '4h' ? '4H' : '1D', v:r.lvl, up:!r.red}));
+  const vals = A.map(x => +x.close).concat(lv.map(x => x.v), [sp]).filter(isFinite), mn = Math.min(...vals), mx = Math.max(...vals), rg = (mx - mn) || 1;
+  const X = i => (P + i*(W - 2*P - 80)/(A.length - 1)).toFixed(1), Y = v => (P + (mx - v)/rg*(H - 2*P)).toFixed(1);
+  const line = A.map((x, i) => (i ? 'L' : 'M') + X(i) + ' ' + Y(+x.close)).join(' ');
+  const lines = lv.map((x, i) => `<line x1="${P}" x2="${W - 78}" y1="${Y(x.v)}" y2="${Y(x.v)}" stroke="${x.up ? '#16a34a' : '#dc2626'}" stroke-dasharray="5 3"/><text x="${W - 76}" y="${(+Y(x.v) + 4 + (i ? 8 : 0)).toFixed(1)}" font-size="10" fill="currentColor">${x.lbl} ${brkF(x.v)}</text>`).join('');
+  return `<div class="card"><div class="sec"><h2>${t('chH')}</h2></div><svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block"><path d="${line}" fill="none" stroke="currentColor" stroke-width="1.5"/>${lines}<line x1="${P}" x2="${W - 78}" y1="${Y(sp)}" y2="${Y(sp)}" stroke="#2563eb" stroke-width="1"/><text x="${W - 76}" y="${(+Y(sp) - 3).toFixed(1)}" font-size="10" fill="#2563eb">${t('chNow')}</text></svg><div class="note">${t('chNote')}</div></div>`;
+}
+{ const _rb = renderBrk; renderBrk = function(){ _rb(); const box = $('brkOut'); if (box && S.tab === 'brk' && BRK.rows){ const c = brkChartHtml(); if (c) box.innerHTML = c + box.innerHTML; } }; }
 
 
 // ---------- settings (auto-save) ----------
