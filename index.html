@@ -762,9 +762,7 @@ body.cockon{overflow:hidden}
     <div class="note" style="margin:0 0 8px" data-i="accNote"></div>
     <div id="acc"></div>
   </div>
-  <div class="card">
-    <div class="sec"><h2 data-i="todH"></h2></div>
-    <div class="card" id="dxCard">
+  <div class="card" id="dxCard">
     <div class="sec"><h2 data-i="dxH"></h2></div>
     <div class="note" style="margin-top:0" data-i="dxNote"></div>
     <label data-i="dxKey"></label><input id="dxKey" type="password" autocomplete="off" spellcheck="false">
@@ -773,6 +771,8 @@ body.cockon{overflow:hidden}
     <div class="row2 mt"><button class="pri" id="dxSync" data-i="dxSync"></button><button id="dxClear" data-i="dxClear"></button></div>
     <div class="note" id="dxMsg"></div>
   </div>
+  <div class="card">
+    <div class="sec"><h2 data-i="todH"></h2></div>
   <div id="todBox"></div>
   </div>
   <div id="list3"></div>
@@ -1971,12 +1971,32 @@ Object.assign(I18N.en, {
   ex_mr:'Summary of trades closed this calendar month, after fees.'
 });
 Object.assign(I18N.mr, {
-  rc4Up:'मागील {n} ट्रेड्सच्या सरासरी निव्वळ ({a}) पेक्षा हा ट्रेड चांगला.', rc4Dn:'मागील {n} ट्रेड्सच्या सरासरी निव्वळ ({a}) पेक्षा हा ट्रेड कमकुवत.',
-  chH:'BTC आणि लेव्हल रेषा', chNow:'आत्ता', chNote:'मुख्य रेषा: 4H बंद भाव. हिरवी/लाल तुटक रेषा: 4H आणि 1D कॅन्डलची सेल लेव्हल. निळी रेषा: आत्ताचा भाव.'
+  fxOk:'{n} ट्रेडचा खरा exit भाव Delta फिल्सवरून घेतला',
+  rcCmp:'मागच्या {n} ट्रेड्सच्या सरासरीपेक्षा (<b>{a}</b>, विजय {w}%) हा ट्रेड <b class="{c}">{d}</b> इतका वेगळा',
+  chH:'BTC चार्ट + 4H / 1D लेव्हल', chNote:'निळी रेषा = मागच्या 72 तासांचा BTC भाव. पिवळी/जांभळी तुटक रेषा = 4H / 1D कॅन्डलची तुटण्याची पातळी.'
 });
 Object.assign(I18N.en, {
-  rc4Up:'Better than the average net ({a}) of your previous {n} trades.', rc4Dn:'Weaker than the average net ({a}) of your previous {n} trades.',
-  chH:'BTC and level lines', chNow:'Now', chNote:'Main line: 4H closes. Green/red dashed lines: sell level of the 4H and 1D candle. Blue line: current price.'
+  fxOk:'real exit price taken from Delta fills for {n} trade(s)',
+  rcCmp:'Versus the average of your previous {n} trades (<b>{a}</b>, win {w}%): this one is <b class="{c}">{d}</b> different',
+  chH:'BTC chart + 4H / 1D levels', chNote:'Blue line = BTC over the last 72 hours. Yellow / purple dashed lines = the break level of the 4H / 1D candle.'
+});
+Object.assign(I18N.mr, {
+  gLive:'आत्ताचा भाव SL च्या खाली आहे',
+  lpStopT:'आज थांबा: SL आधीच गाठला', lpStopSub:'ट्रेड घेऊ नका ⛔',
+  lpBroken:'आत्ताचा भाव <b>{m}</b> हा SL <b>{s}</b> वर किंवा त्याच्या पुढे आहे. हा सेटअप बाद झाला. पुढच्या कॅन्डलची वाट पाहा.',
+  lpFar:'आत्ताचा भाव <b>{m}</b> हा Sell 1 पेक्षा <b>{d}%</b> खाली आहे. भाव <b>{e}</b> वर आल्याशिवाय ऑर्डर भरणार नाही.',
+  lpNear:'आत्ताचा भाव <b>{m}</b>, Sell 1 <b>{e}</b> च्या थोडा खाली.',
+  lpAbove:'आत्ताचा भाव <b>{m}</b>, Sell 1 <b>{e}</b> वर किंवा त्याच्या पुढे.',
+  lpCrossed:'SL गाठला', lpNoEdge:'जुन्या निकालांत या सेटअपमध्ये फायदा दिसत नाही', lpWhy:'सुचवलेले लॉट्स {n}. कारण: {w}'
+});
+Object.assign(I18N.en, {
+  gLive:'Current price is below the SL',
+  lpStopT:'Stop for now: SL already reached', lpStopSub:'Do not take the trade ⛔',
+  lpBroken:'Current price <b>{m}</b> is at or above the SL <b>{s}</b>. This setup is void. Wait for the next candle.',
+  lpFar:'Current price <b>{m}</b> is <b>{d}%</b> below Sell 1. The order will not fill unless price returns to <b>{e}</b>.',
+  lpNear:'Current price <b>{m}</b>, a little below Sell 1 <b>{e}</b>.',
+  lpAbove:'Current price <b>{m}</b>, at or above Sell 1 <b>{e}</b>.',
+  lpCrossed:'SL reached', lpNoEdge:'past results show no edge for this setup', lpWhy:'Suggested lots {n}. Reason: {w}'
 });
 
 // ---------- helpers ----------
@@ -3753,9 +3773,10 @@ function renderToday(){
   const col = r => r === null ? '<b class="mut">–</b>' : `<b class="${r ? 'neg' : 'pos'}">${t(r ? 'tdRed' : 'tdGreen')}</b>`;
   const rowsC = `<div class="kv"><span>${fmtT(t('tdBtcRow'), {tf})}</span>${col(sg.btcRed)}</div>`
     + `<div class="kv"><span>${fmtT(t('tdOptRow'), {tf})}</span>${sg.hasOpt ? `<b class="${sg.optRed ? 'neg' : 'pos'}">${t(sg.optRed ? 'tdRed' : 'tdGreen')} ${f2(N('oo'))}→${f2(N('oc'))}</b>` : `<b class="mut">${t('tdNoOpt')}</b>`}</div>`;
-  const T = {go:['tdGoT', 'tdGoSub', 'go'], caut:['tdCautT', 'tdCautSub', 'caut'], mismatch:['tdCautT', 'tdCautSub', 'caut'], wait:['tdWaitT', 'tdWaitSub', 'wait']}[sg.kind];
+  const broken = sg.kind === 'go' && slBroken(curSym(), N('sl'));
+  const T = broken ? ['lpStopT', 'lpStopSub', 'wait'] : {go:['tdGoT', 'tdGoSub', 'go'], caut:['tdCautT', 'tdCautSub', 'caut'], mismatch:['tdCautT', 'tdCautSub', 'caut'], wait:['tdWaitT', 'tdWaitSub', 'wait']}[sg.kind];
   const e1 = N('e1'), e2 = N('e2'), sl = N('sl'), worst = ((sl - e1) + (sl - e2))*CS*L;
-  const lv = sg.kind === 'go' ? `<div class="tiles"><div class="tile"><div class="l">${t('e1')}</div><div class="v">${f2(e1)}</div></div><div class="tile"><div class="l">${t('e2')}</div><div class="v">${f2(e2)}</div></div><div class="tile"><div class="l">${t('sl')}</div><div class="v neg">${f2(sl)}</div></div></div>
+  const lv = sg.kind === 'go' ? livePxHtml(curSym(), N('e1'), N('sl')) + `<div class="tiles"><div class="tile"><div class="l">${t('e1')}</div><div class="v">${f2(e1)}</div></div><div class="tile"><div class="l">${t('e2')}</div><div class="v">${f2(e2)}</div></div><div class="tile"><div class="l">${t('sl')}</div><div class="v neg">${f2(sl)}</div></div></div>
 <div class="tiles mt"><div class="tile"><div class="l">${t('stpLots')}</div><div class="v">${L} + ${L}</div></div><div class="tile"><div class="l">${t('tdMax')}</div><div class="v neg">${usd(-Math.abs(worst))}</div>${N('fx') > 0 ? `<div class="s">₹${Math.round(Math.abs(worst)*N('fx'))}</div>` : ''}</div></div>
 <div class="row2 mt"><button class="pri" id="tdTake">${t(OD.ov && !gateOk(false) ? 'tdTookOv' : 'tdTook')}</button><button id="tdTake2">${t('tdTook2')}</button></div><button class="full mt" id="tdShare">${t('tdShare')}</button>` : '';
   const warn = sg.kind === 'mismatch' ? `<div class="warnbox mt">${fmtT(t('tdMismatch'), {a:S.side === 'C' ? 'CALL' : 'PUT', b:sg.sug === 'C' ? 'CALL' : 'PUT'})}</div><button class="full mt" id="tdUse">${t('tdUseSug')}</button>`
@@ -3850,6 +3871,7 @@ function tdAllHtml(sg, L){
       const red = cd.close < cd.open;
       go = TD.src === 'btc' ? true : red && (TD.src === 'opt' || sg.side === r.sd);
       chip = `<span class="chip ${red ? 'r' : 'g'}">${red ? t('tdRed') : t('tdGreen')}</span>`;
+      if (go && m > 0 && m >= cd.high){ go = false; chip += ` <span class="chip r">${t('lpCrossed')}</span>`; }
       if (go) lv = `<div class="mut sm">${t('e1')} <b>${f2(cd.close)}</b> · ${t('e2')} <b>${f2(cd.close + pct*(cd.high - cd.close))}</b> · SL <b class="neg">${f2(cd.high)}</b></div>`;
     }
     const soon = H < 6, best = st && !soon && bestKey === r.sym;
@@ -4634,7 +4656,8 @@ function gateCheck(forOrder){
     ['gLots', L <= o.rec],
     ['gHeat', o.heat.now + newR <= o.hl*o.C + 1e-9],
     ['gMar', o.C > 0 && L*o.mpl <= o.C],
-    ['gExp', hrsLeft() > 3]
+    ['gExp', hrsLeft() > 3],
+    ['gLive', !slBroken(sym, sl)]
   ];
   if (forOrder){ g.push(['gArm', odArmed()], ['gMax', L <= Math.max(1, Math.floor(N('odMaxL')) || 1)], ['gDay', ordersToday < Math.max(1, Math.floor(N('odMaxD')) || 2)]); }
   return g.map(([k, ok]) => ({k, ok}));
@@ -4644,7 +4667,7 @@ function gateHtml(){
   let g; try{ g = gateCheck(false); }catch(e){ return ''; }
   const bad = g.filter(x => !x.ok);
   return `<div class="mt"><span class="chip ${bad.length ? 'r' : 'g'}">${fmtT(t('gateChip'), {s:bad.length ? fmtT(t('odFails'), {n:bad.length}) : t('odAllOk')})}</span></div>`
-    + (bad.length ? `<div class="mut sm mt">${bad.map(x => `<div>❌ ${t(x.k)}</div>`).join('')}</div>` : '')
+    + (bad.length ? `<div class="mut sm mt">${bad.map(x => `<div>❌ ${t(x.k)}${x.k === 'gLots' ? lotsWhy() : ''}</div>`).join('')}</div>` : '')
     + (OD.ov && bad.length ? `<div class="warnbox mt">${t('gateWarn')}</div>` : '');
 }
 function odOrders(){
@@ -5627,47 +5650,81 @@ function mrHtml(){
 const exI = k => `<span class="exi" data-ex="${k}" style="cursor:pointer;opacity:.7;padding:0 6px">ⓘ</span>`;
 document.addEventListener('click', ev => { const e = ev.target && ev.target.closest ? ev.target.closest('[data-ex]') : null; if (e){ try{ toast(t('ex_' + e.dataset.ex)); }catch(x){} } });
 { const _j = renderJournal; renderJournal = function(){ _j(); const b = $('jrNet'); if (b && S.tab === 'journal') b.innerHTML = mrHtml() + b.innerHTML + avCardHtml(); }; }
-// ================= v8.8: real exit from Delta fills, report card vs earlier trades, level lines on a BTC chart =================
-// ---- #15: exit price from real Delta fills (read-only key) ----
-function dxFillExit(j, fills){
-  const want = j.dir === 'S' ? 'buy' : 'sell';
-  const F = (fills || []).filter(f => (f.product_symbol || (f.product && f.product.symbol)) === j.sym && String(f.side).toLowerCase() === want && +f.size > 0 && +f.price > 0 && (!f.created_at || !(Date.parse(f.created_at) < j.ts - 60000)));
-  if (!F.length) return null;
-  const sz = F.reduce((a, f) => a + (+f.size), 0); if (!(sz > 0)) return null;
-  const v = F.reduce((a, f) => a + (+f.size)*(+f.price), 0)/sz;
-  return isFinite(v) && v > 0 ? v : null;
+// ================= v8.8 (rebuilt) + v8.9: real exit from Delta fills, report card vs previous 10, level lines on BTC chart, hour/weekday bars =================
+// ---- 1) exit price from real Delta fills ----
+function fillsExit(fills, j){
+  const want = j.dir === 'S' ? 'buy' : 'sell'; let q = 0, v = 0;
+  (fills || []).forEach(f => {
+    const sym = f.product_symbol || (f.product && f.product.symbol) || '', side = String(f.side || '').toLowerCase(), sz = Math.abs(+f.size || +f.quantity || 0), px = +f.price || +f.fill_price || 0;
+    const ts = f.created_at ? Date.parse(f.created_at) : NaN;
+    if (sym !== j.sym || side !== want || !(sz > 0) || !(px > 0)) return;
+    if (isFinite(ts) && ts < j.ts - 60000) return;
+    q += sz; v += sz*px;
+  });
+  return q > 0 ? v/q : null;
 }
-async function dxFixExits(){
-  const P = JR.list.filter(x => x.src === 'delta' && x.exit != null && /≈ exit = last mark/.test(x.note || '')); if (!P.length) return 0;
-  const j = await dxFetch('/v2/fills', '?page_size=100'); let n = 0;
-  for (const p of P){ const v = dxFillExit(p, j && j.result); if (v){ p.exit = v; p.note = String(p.note).replace(' (≈ exit = last mark)', ' (exit = Delta fill)'); n++; } }
-  if (n){ jrSave(); renderJournal(); renderToday(); }
-  return n;
+async function dxFillsFix(){
+  const todo = JR.list.filter(x => x.src === 'delta' && x.exit != null && /exit = last mark/.test(x.note || ''));
+  if (!todo.length) return;
+  try{
+    const j = await dxFetch('/v2/fills', '?page_size=100'), L = (j && j.result) || []; let n = 0;
+    todo.forEach(x => { const p = fillsExit(L, x); if (p){ x.exit = p; x.note = String(x.note).replace(/\s*\(≈ exit = last mark\)/, '') + ' (exit: Delta fills)'; n++; } });
+    if (n){ jrSave(); renderJournal(); renderToday(); const b = $('dxMsg'); if (b) b.textContent += ' · ' + fmtT(t('fxOk'), {n}); }
+  }catch(e){}
 }
-{ const _s = dxSync; dxSync = async function(){ await _s(); try{ if (!DX.busy && dxLoad().k) await dxFixExits(); }catch(e){} }; }
+{ const _d = dxSync; dxSync = async function(){ await _d(); await dxFillsFix(); }; }
 
-// ---- #11: report card compared with the earlier trades ----
-function rcCompare(){
-  const L = JR.list.filter(j => j.exit != null && j.closedTs).sort((a, b) => a.closedTs - b.closedTs); if (L.length < 4) return null;
-  const last = L[L.length - 1], prev = L.slice(-11, -1), a = prev.reduce((s, j) => s + jrNet(j).net, 0)/prev.length, n = jrNet(last).net;
-  return {n:prev.length, a, better:n >= a};
-}
-{ const _rc = rcHtml; rcHtml = function(){ const h = _rc(); if (!h) return h; const c = rcCompare(); if (!c) return h;
-  return h.replace(/<\/div>$/, `<div class="mut sm">${fmtT(t(c.better ? 'rc4Up' : 'rc4Dn'), {n:c.n, a:usd(c.a)})}</div></div>`); }; }
+// ---- 2) report card: this trade vs the previous 10 ----
+{ const _r = rcHtml; rcHtml = function(){
+  const h = _r(); if (!h) return h;
+  const L = JR.list.filter(j => j.exit != null && j.closedTs).sort((a, b) => b.closedTs - a.closedTs), c = L[0], P = L.slice(1, 11); if (P.length < 3) return h;
+  const nets = P.map(j => jrNet(j).net), avg = nets.reduce((a, b) => a + b, 0)/nets.length, w = Math.round(nets.filter(v => v > 0).length/nets.length*100), cur = jrNet(c).net;
+  const line = `<div class="mut sm">${fmtT(t('rcCmp'), {n:P.length, a:usd(avg), w, c:cls(cur - avg), d:usd(cur - avg)})}</div>`;
+  return h.replace(/<\/div>$/, line + '</div>');
+}; }
 
-// ---- #10: BTC chart with level lines (Break levels tab) ----
+// ---- 3) BTC chart with 4H / 1D level lines (Break levels) ----
+BRK.ch = null;
+async function brkChLoad(){ if (BRK.ch === 'busy') return; BRK.ch = 'busy'; try{ const a = await candles('BTCUSD', '1h'); BRK.ch = (a || []).slice(-72); }catch(e){ BRK.ch = []; } if (S.tab === 'brk') renderBrk(); }
 function brkChartHtml(){
-  const rows = (BRK.rows || []).filter(r => r.tf === '4h' || r.tf === '1d'), arr = BRK.arr && BRK.arr['4h'];
-  if (!rows.length || !arr || arr.length < 10) return '';
-  const A = arr.slice(-36), sp = rows[0].spot, W = 320, H = 150, P = 6;
-  const lv = rows.map(r => ({lbl:r.tf === '4h' ? '4H' : '1D', v:r.lvl, up:!r.red}));
-  const vals = A.map(x => +x.close).concat(lv.map(x => x.v), [sp]).filter(isFinite), mn = Math.min(...vals), mx = Math.max(...vals), rg = (mx - mn) || 1;
-  const X = i => (P + i*(W - 2*P - 80)/(A.length - 1)).toFixed(1), Y = v => (P + (mx - v)/rg*(H - 2*P)).toFixed(1);
-  const line = A.map((x, i) => (i ? 'L' : 'M') + X(i) + ' ' + Y(+x.close)).join(' ');
-  const lines = lv.map((x, i) => `<line x1="${P}" x2="${W - 78}" y1="${Y(x.v)}" y2="${Y(x.v)}" stroke="${x.up ? '#16a34a' : '#dc2626'}" stroke-dasharray="5 3"/><text x="${W - 76}" y="${(+Y(x.v) + 4 + (i ? 8 : 0)).toFixed(1)}" font-size="10" fill="currentColor">${x.lbl} ${brkF(x.v)}</text>`).join('');
-  return `<div class="card"><div class="sec"><h2>${t('chH')}</h2></div><svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block"><path d="${line}" fill="none" stroke="currentColor" stroke-width="1.5"/>${lines}<line x1="${P}" x2="${W - 78}" y1="${Y(sp)}" y2="${Y(sp)}" stroke="#2563eb" stroke-width="1"/><text x="${W - 76}" y="${(+Y(sp) - 3).toFixed(1)}" font-size="10" fill="#2563eb">${t('chNow')}</text></svg><div class="note">${t('chNote')}</div></div>`;
+  if (!BRK.ch){ brkChLoad(); return ''; } if (BRK.ch === 'busy' || !BRK.ch.length || !BRK.rows) return '';
+  const a = BRK.ch, ls = BRK.rows.filter(r => r.tf === '4h' || r.tf === '1d').map(r => ({tf:r.tf, v:r.lvl, red:r.red}));
+  const all = a.map(c => +c.close).concat(ls.map(x => x.v)), mn = Math.min(...all), mx = Math.max(...all), W = 320, H = 150, pad = 4, rg = (mx - mn) || 1;
+  const X = i => pad + i*(W - 2*pad - 82)/Math.max(1, a.length - 1), Y = v => pad + (mx - v)/rg*(H - 2*pad);
+  const pts = a.map((c, i) => X(i).toFixed(1) + ',' + Y(+c.close).toFixed(1)).join(' ');
+  const lines = ls.map(x => `<line x1="0" x2="${W - 80}" y1="${Y(x.v).toFixed(1)}" y2="${Y(x.v).toFixed(1)}" stroke="${x.tf === '4h' ? '#e6a700' : '#8e6bd8'}" stroke-dasharray="5 3" stroke-width="1.5"/><text x="${W - 77}" y="${(Y(x.v) + 4).toFixed(1)}" font-size="10" fill="currentColor">${x.tf === '4h' ? '4H' : '1D'} ${brkF(x.v)}</text>`).join('');
+  return `<div class="card"><div class="sec"><h2>${t('chH')}</h2></div><svg viewBox="0 0 ${W} ${H}" width="100%" role="img"><polyline points="${pts}" fill="none" stroke="#3b82f6" stroke-width="1.6"/>${lines}</svg><div class="note">${t('chNote')}</div></div>`;
 }
-{ const _rb = renderBrk; renderBrk = function(){ _rb(); const box = $('brkOut'); if (box && S.tab === 'brk' && BRK.rows){ const c = brkChartHtml(); if (c) box.innerHTML = c + box.innerHTML; } }; }
+{ const _b = renderBrk; renderBrk = function(){ _b(); const box = $('brkOut'); if (box && S.tab === 'brk' && BRK.rows){ const h = brkChartHtml(); if (h) box.innerHTML = h + box.innerHTML; } }; }
+
+// ---- 4) results by hour / weekday as bars (Today, setup score) ----
+{ const _s = ssStats; ssStats = function(){ const r = _s.apply(this, arguments); ssStats.last = r; return r; }; }
+const barsHtml = (items, ttl) => `<div class="mut sm" style="margin-top:8px"><b>${ttl}</b></div>` + items.map(([lab, p, n]) => `<div style="display:flex;align-items:center;gap:6px;font-size:12px;margin:2px 0"><span style="width:46px">${lab}</span><span style="flex:1;background:rgba(128,128,128,.2);border-radius:3px;height:10px"><span style="display:block;height:10px;border-radius:3px;width:${p}%;background:${p >= 75 ? '#16a34a' : p >= 55 ? '#e6a700' : '#dc2626'}"></span></span><span style="width:62px;text-align:right">${p}% <small>(${n})</small></span></div>`).join('');
+{ const _h = ssHtml; ssHtml = function(sg){
+  const h = _h(sg), st = ssStats.last; if (!st || h.indexOf('<details') < 0) return h;
+  const hrs = Object.keys(st.hr).map(Number).sort((a, b) => a - b).filter(k => st.hr[k].n >= 8).map(k => [k + ':00', Math.round(st.hr[k].ok/st.hr[k].n*100), st.hr[k].n]);
+  const dws = [1, 2, 3, 4, 5, 6, 0].filter(k => st.dw[k] && st.dw[k].n >= 8).map(k => [t('dow' + k), Math.round(st.dw[k].ok/st.dw[k].n*100), st.dw[k].n]);
+  return h.replace(/<details[\s\S]*?<\/details>/, `<details style="margin-top:6px"><summary>${t('ssDet')}</summary>${barsHtml(hrs, t('ssHrH'))}${barsHtml(dws, t('ssDowH'))}</details>`);
+}; }
+// ================= v9.0: live price vs the candle levels =================
+const liveMark = sym => { const x = sym && S.tick ? S.tick[sym] : null; return x ? +x.mark_price || 0 : 0; };
+// true when the option already trades at or above the stop: the candle setup is dead
+function slBroken(sym, sl){ const m = liveMark(sym); return m > 0 && sl > 0 && m >= sl; }
+function livePxHtml(sym, e1, sl){
+  const m = liveMark(sym);
+  if (!(m > 0 && e1 > 0 && sl > 0)) return '';
+  if (m >= sl) return `<div class="warnbox mt">${fmtT(t('lpBroken'), {m:f2(m), s:f2(sl)})}</div>`;
+  const d = Math.abs(m/e1 - 1)*100;
+  if (m < e1*0.8) return `<div class="warnbox mt">${fmtT(t('lpFar'), {m:f2(m), d:d.toFixed(0), e:f2(e1)})}</div>`;
+  return `<div class="note">${fmtT(t(m >= e1 ? 'lpAbove' : 'lpNear'), {m:f2(m), e:f2(e1)})}</div>`;
+}
+// which limit makes the lot check fail, in words
+function lotsWhy(){
+  let o; try{ o = riskCalc(); }catch(e){ return ''; }
+  const nm = {capHeat:'capHeat', capMargin:'capMargin', capKelly:'capKelly', capRuin:'capRuin', capLadder:'capLadder'};
+  const why = o.bind.filter(k => nm[k]).map(k => k === 'capKelly' && o.rec === 0 ? t('lpNoEdge') : t(nm[k])).join(', ');
+  return why ? `<div style="margin-left:22px">${fmtT(t('lpWhy'), {n:o.rec, w:why})}</div>` : '';
+}
 
 
 // ---------- settings (auto-save) ----------
