@@ -228,6 +228,16 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .ckal{font-size:26px;font-weight:900;color:var(--red);animation:ckb .7s infinite alternate}@keyframes ckb{to{opacity:.25}}
 .ckb{display:flex;gap:10px}.ckb button{flex:1;padding:14px}.ckh{text-align:center;color:var(--mut);font-size:12px;margin-top:8px}
 body.cockon{overflow:hidden}
+/* v9.2: three looks */
+:root[data-look="1"]{--bg:#0a0e17;--bg2:#0f1522;--card:#121826;--card2:#182032;--line:#212a3d;--tx:#eef2f8;--mut:#93a0b8;--acc:#4f8cff;--on:#06101f;--grn:#26c99a;--red:#ff5d6c;--amb:#f5b544}
+:root[data-look="2"]{--bg:#f3f5f9;--bg2:#eceff6;--card:#ffffff;--card2:#f3f5fa;--line:#e4e8f0;--tx:#0f172a;--mut:#56627a;--acc:#2451e6;--on:#ffffff;--grn:#067a58;--red:#c8233a;--amb:#a85d00}
+:root[data-look="3"]{--bg:#0c0c0e;--bg2:#111113;--card:#17171a;--card2:#1f1f23;--line:#2b2b30;--tx:#f5f2ea;--mut:#a5a19a;--acc:#e3b65b;--on:#181203;--grn:#4cc38a;--red:#ff6f6f;--amb:#e3b65b}
+:root[data-look] body{background:var(--bg)}
+:root[data-look="3"] .chip.b{background:rgba(227,182,91,.18)}
+.lkhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lkrow{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.lkrow:last-child{border-bottom:0}.lkrow b{font-size:24px}
+.lkrow i{width:6px;height:24px;border-radius:9px;display:inline-block;margin-right:10px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -249,13 +259,14 @@ body.cockon{overflow:hidden}
 
 <!-- ============ TODAY ============ -->
 <section id="v-today" class="view">
+  <div class="seg" id="lookSeg" style="margin-bottom:10px"><button data-lk="1" data-i="lk1"></button><button data-lk="2" data-i="lk2"></button><button data-lk="3" data-i="lk3"></button></div>
+  <div id="tdBody"></div>
   <div class="card">
     <label data-i="tdSrcL"></label>
     <div class="seg" id="tdSrc"><button data-s="btc" data-i="tdBtc"></button><button data-s="opt" data-i="tdOpt"></button><button data-s="both" class="on" data-i="tdBoth"></button></div>
     <div class="seg" id="tdTf" style="margin-top:6px"><button data-tf="1h">1H</button><button data-tf="4h" class="on">4H</button><button data-tf="1d">1D</button></div>
   </div>
   <button class="full" id="cockOpen" data-i="ckOpen" style="margin-bottom:10px"></button>
-  <div id="tdBody"></div>
 </section>
 
 <!-- ============ PROOF ============ -->
@@ -1998,6 +2009,38 @@ Object.assign(I18N.en, {
   lpAbove:'Current price <b>{m}</b>, at or above Sell 1 <b>{e}</b>.',
   lpCrossed:'SL reached', lpNoEdge:'past results show no edge for this setup', lpWhy:'Suggested lots {n}. Reason: {w}'
 });
+Object.assign(I18N.mr, {
+  slaHit:'🛑 SL लागला: ट्रेड आत्ता तपासा', slaNear:'⚠️ भाव SL च्या जवळ आला',
+  xpChip:'एक्सपायर झाली', xpAsk:'ही ट्रेड एक्सपायर झाली आहे. Delta वरचा सेटलमेंट भाव टाकून बंद करा.',
+  xpEst:'ही ट्रेड एक्सपायर झाली आहे. खालचा भाव BTC कॅन्डलवरून अंदाज आहे. Delta वर तपासा आणि बंद करा.',
+  xpPh:'सेटलमेंट भाव (0 = शून्यावर संपली)', xpClose:'या भावाला बंद करा', xpBad:'आधी भाव टाका (0 सुद्धा चालेल)',
+  dupMsg:'ही ट्रेड आधीच नोंदलेली आहे. खरंच दुसरी असेल तर पुन्हा टॅप करा.'
+});
+Object.assign(I18N.en, {
+  slaHit:'🛑 SL reached: check this trade now', slaNear:'⚠️ Price is close to your SL',
+  xpChip:'Expired', xpAsk:'This trade has expired. Enter the settlement price from Delta and close it.',
+  xpEst:'This trade has expired. The price below is an estimate from the BTC candle. Check Delta, then close.',
+  xpPh:'Settlement price (0 = expired worthless)', xpClose:'Close at this price', xpBad:'Enter a price first (0 is fine)',
+  dupMsg:'This trade is already logged. Tap again if it really is a second one.'
+});
+Object.assign(I18N.mr, {lk1:'१ · गडद', lk2:'२ · पांढरी', lk3:'३ · गोल्ड', lkScore:'स्कोअर', lkChart:'ऑप्शन कॅन्डल चार्ट', lkLeft:'उरलेला वेळ', lkDecay:'टाइम डिके', lkPerHr:'दर तासाला (अंदाज)', lkHm:'{h}ता {m}मि', lkDays:'दिवस'});
+Object.assign(I18N.en, {lk1:'1 · Dark', lk2:'2 · Light', lk3:'3 · Gold', lkScore:'Score', lkChart:'Option candle chart', lkLeft:'Time left', lkDecay:'Time decay', lkPerHr:'per hour (estimate)', lkHm:'{h}h {m}m', lkDays:'days'});
+Object.assign(I18N.mr, {
+  flH:'कॅन्डल फिल्टर (A–D)', flA:'मजबूत बॉडी', flB:'Engulfing', flC:'1D दिशा', flD:'लवकर बाहेर',
+  flAd:'सिग्नल कॅन्डलची बॉडी किमान 50%', flBd:'बॉडी आधीच्या उलट रंगाच्या बॉडीला झाकते', flCd:'आधीची 1D कॅन्डल त्याच रंगाची', flDd:'4H कॅन्डल सिग्नल हायच्या वर (PUT साठी लोच्या खाली) बंद झाली तर इशारा',
+  flStopT:'आज सोडा: फिल्टर जुळले नाहीत', flStopSub:'खालील ✗ पाहा', gFlt:'कॅन्डल फिल्टर जुळले',
+  flExit:'⚠ 4H कॅन्डल सिग्नल कॅन्डलच्या पलीकडे बंद झाली. बाहेर पडण्याचा विचार करा. SL तसाच ठेवा.',
+  flCmp:'जुन्या डेटावर: {h} तास कॅन्डल न तुटण्याचं प्रमाण · किती वेळा', flNone:'फिल्टर नसताना', flNoData:'तुलनेसाठी जुना डेटा लोड होतोय.',
+  flNote:'हे BTC कॅन्डलवर मोजलं आहे, ऑप्शनचा नफा नाही. ⚠ म्हणजे उदाहरणं 30 पेक्षा कमी. हमी नाही.'
+});
+Object.assign(I18N.en, {
+  flH:'Candle filters (A–D)', flA:'Strong body', flB:'Engulfing', flC:'1D direction', flD:'Early exit',
+  flAd:'Signal candle body at least 50%', flBd:'Body covers the previous opposite-colour body', flCd:'Previous 1D candle has the same colour', flDd:'Warn if a 4H candle closes above the signal high (below the low for PUT)',
+  flStopT:'Skip today: filters not met', flStopSub:'See ✗ below', gFlt:'Candle filters pass',
+  flExit:'⚠ A 4H candle closed beyond the signal candle. Consider exiting. Keep the SL.',
+  flCmp:'Past data: candle unbroken for {h}h · samples', flNone:'No filter', flNoData:'Loading past data for the comparison.',
+  flNote:'Measured on BTC candles, not option profit. ⚠ means fewer than 30 samples. No guarantee.'
+});
 
 // ---------- helpers ----------
 const VIEWS = ['today','brk','orders','ruin','proof','payoff','arena','dash','trade','decay','cdl','risk','otm','test','journal','data'];
@@ -2674,7 +2717,7 @@ function jrAdd(){
 }
 function jrClose(id, price){
   const j = JR.list.find(x => x.id === id);
-  if (!j || !(price > 0)) return;
+  if (!j || !(price >= 0)) return;
   j.exit = price; j.closedTs = Date.now();
   jrSave(); renderJournal();
 }
@@ -3774,19 +3817,21 @@ function renderToday(){
   const rowsC = `<div class="kv"><span>${fmtT(t('tdBtcRow'), {tf})}</span>${col(sg.btcRed)}</div>`
     + `<div class="kv"><span>${fmtT(t('tdOptRow'), {tf})}</span>${sg.hasOpt ? `<b class="${sg.optRed ? 'neg' : 'pos'}">${t(sg.optRed ? 'tdRed' : 'tdGreen')} ${f2(N('oo'))}→${f2(N('oc'))}</b>` : `<b class="mut">${t('tdNoOpt')}</b>`}</div>`;
   const broken = sg.kind === 'go' && slBroken(curSym(), N('sl'));
-  const T = broken ? ['lpStopT', 'lpStopSub', 'wait'] : {go:['tdGoT', 'tdGoSub', 'go'], caut:['tdCautT', 'tdCautSub', 'caut'], mismatch:['tdCautT', 'tdCautSub', 'caut'], wait:['tdWaitT', 'tdWaitSub', 'wait']}[sg.kind];
+  const flt = fltEval(sg);
+  const T = broken ? ['lpStopT', 'lpStopSub', 'wait'] : sg.kind === 'go' && flt.fail ? ['flStopT', 'flStopSub', 'wait'] : {go:['tdGoT', 'tdGoSub', 'go'], caut:['tdCautT', 'tdCautSub', 'caut'], mismatch:['tdCautT', 'tdCautSub', 'caut'], wait:['tdWaitT', 'tdWaitSub', 'wait']}[sg.kind];
   const e1 = N('e1'), e2 = N('e2'), sl = N('sl'), worst = ((sl - e1) + (sl - e2))*CS*L;
-  const lv = sg.kind === 'go' ? livePxHtml(curSym(), N('e1'), N('sl')) + `<div class="tiles"><div class="tile"><div class="l">${t('e1')}</div><div class="v">${f2(e1)}</div></div><div class="tile"><div class="l">${t('e2')}</div><div class="v">${f2(e2)}</div></div><div class="tile"><div class="l">${t('sl')}</div><div class="v neg">${f2(sl)}</div></div></div>
-<div class="tiles mt"><div class="tile"><div class="l">${t('stpLots')}</div><div class="v">${L} + ${L}</div></div><div class="tile"><div class="l">${t('tdMax')}</div><div class="v neg">${usd(-Math.abs(worst))}</div>${N('fx') > 0 ? `<div class="s">₹${Math.round(Math.abs(worst)*N('fx'))}</div>` : ''}</div></div>
+  const go = sg.kind === 'go';
+  const pre = go ? livePxHtml(curSym(), e1, sl) : '';
+  const lv = go ? `<div class="tiles mt"><div class="tile"><div class="l">${t('stpLots')}</div><div class="v">${L} + ${L}</div></div><div class="tile"><div class="l">${t('tdMax')}</div><div class="v neg">${usd(-Math.abs(worst))}</div>${N('fx') > 0 ? `<div class="s">₹${Math.round(Math.abs(worst)*N('fx'))}</div>` : ''}</div></div>
 <div class="row2 mt"><button class="pri" id="tdTake">${t(OD.ov && !gateOk(false) ? 'tdTookOv' : 'tdTook')}</button><button id="tdTake2">${t('tdTook2')}</button></div><button class="full mt" id="tdShare">${t('tdShare')}</button>` : '';
   const warn = sg.kind === 'mismatch' ? `<div class="warnbox mt">${fmtT(t('tdMismatch'), {a:S.side === 'C' ? 'CALL' : 'PUT', b:sg.sug === 'C' ? 'CALL' : 'PUT'})}</div><button class="full mt" id="tdUse">${t('tdUseSug')}</button>`
     : sg.kind === 'caut' ? `<div class="note">${t('tdWarnOpt')}</div>` : '';
   const per = PER(S.btcTf || S.tf)*1000, nx = (Math.floor(Date.now()/per) + 1)*per, left = Math.max(0, nx - Date.now());
   const nextTxt = fmtT(t('tdNextIn'), {h:Math.floor(left/3600000), m:Math.floor(left%3600000/60000), tf, c:clkT(nx)});
-  h += `<div class="card hero td-${T[2]}"><div class="mut sm">${t(T[1])}</div><div class="v big" style="font-size:26px;font-weight:800;margin:6px 0">${fmtT(t(T[0]), {sd:sdName})}</div>
-<div class="mut sm">${curSym() || '–'}</div><div class="mt">${rowsC}</div>${warn}${lv}${gateHtml()}<div class="note">${t('tdNext')}: ${nextTxt}</div></div>`;
+  h += lookHero({cls:T[2], sub:t(T[1]), title:fmtT(t(T[0]), {sd:sdName}), sym:curSym(), rows:rowsC + fltChips(flt), warn, pre, go, e1, e2, sl, L, sg, rest:lv, gate:gateHtml(), next:`${t('tdNext')}: ${nextTxt}`});
+  h += fltPanelHtml(sg);
   // every expiry at once: same OTM %, same side, with each option's own candle and levels
-  h += (typeof ssHtml === 'function' ? ssHtml(sg) : '') + (typeof ivHtml === 'function' ? `<details class="acc" style="margin:8px 0"${TD.more ? ' open' : ''} ontoggle="TD.more=this.open"><summary>${t('tdMoreH')}</summary>` + ivHtml() + sgHtml(sg) + cnHtml() + '</details>' : '');
+  h += (typeof ivHtml === 'function' ? `<details class="acc" style="margin:8px 0"${TD.more ? ' open' : ''} ontoggle="TD.more=this.open"><summary>${t('tdMoreH')}</summary>` + ssHtml(sg) + ivHtml() + sgHtml(sg) + cnHtml() + '</details>' : '');
   h += tdAllHtml(sg, L);
   // open trades with live P&L and distance to SL
   const open = JR.list.filter(j => j.exit == null).slice().reverse();
@@ -3794,16 +3839,17 @@ function renderToday(){
     const x = S.tick[j.sym], m = x ? +x.mark_price : 0;
     const un = m > 0 ? (j.dir === 'S' ? (j.entry - m) : (m - j.entry))*CS*j.lots : null;
     let sd = '';
+    if (jrExpired(j)) return expiredHtml(j);
     if (m > 0 && j.sl > 0 && j.dir === 'S'){
       const used = Math.max(0, Math.min(1, (m - j.entry)/Math.max(1e-9, j.sl - j.entry))), tag = used < 0.4 ? ['pos', 'tdSafe'] : used < 0.8 ? ['warn', 'tdCare'] : ['neg', 'tdDanger'];
       sd = `<div class="kv"><span>${t('tdSlDist')}</span><b class="${tag[0]}">${f2(j.sl - m)} · ${t(tag[1])}</b></div><div class="bar"><i style="width:${(used*100).toFixed(0)}%"></i></div>`;
     }
     return `<div class="card"><div class="sec"><b>${j.sym}</b><span class="${un === null ? 'mut' : cls(un)}" style="font-size:20px;font-weight:800">${un === null ? '–' : usd(un)}</span></div>
-<div class="kv"><span>${t('jEntry')} · ${t('mark')}</span><b>${f2(j.entry)} · ${m > 0 ? f2(m) : '–'}</b></div>${sd}
+<div class="kv"><span>${t('jEntry')} · ${t('mark')}</span><b>${f2(j.entry)} · ${m > 0 ? f2(m) : '–'}</b></div>${sd}${fltExitHtml(j)}
 <div class="row2 mt"><input type="number" step="0.1" min="0" data-sli="${j.id}" placeholder="${t('slSet')}" value="${j.sl || ''}"><button data-slset="${j.id}">${t('slSave')}</button></div>
 ${m > 0 ? `<button class="full mt" data-tdclose="${j.id}" data-px="${m}">${t('tdCloseNow')}</button>` : ''}</div>`;
   }).join('') : `<div class="note">${t('tdNoOpen')}</div>`);
-  h += sleepHtml(open);
+  h += sleepHtml(open.filter(j => !jrExpired(j)));
   // today's summary
   const d0 = new Date(); d0.setHours(0, 0, 0, 0);
   const nTr = JR.list.filter(j => j.ts >= d0.getTime()).length, pnl = todayPnl(), lim = N('jLim');
@@ -3816,6 +3862,7 @@ $('tdBody').addEventListener('click', ev => {
   const e = ev.target && ev.target.closest ? ev.target.closest('button') : null;
   if (!e) return;
   if (e.id === 'tdTake' || e.id === 'tdTake2'){
+    if (dupBlocked(e.id === 'tdTake2')) return;
     const bad = !gateOk(false);
     if (bad && !OD.ov){ OD.ov = true; renderToday(); return; }
     jrFill(); if (e.id === 'tdTake2') $('jEntry').value = N('e2').toFixed(1);
@@ -3824,6 +3871,7 @@ $('tdBody').addEventListener('click', ev => {
   }
   else if (e.id === 'tdShare'){ tdShare(); }
   else if (e.id === 'tdUse'){ $('applySug').click(); }
+  else if (e.dataset.xclose){ closeExpired(+e.dataset.xclose); }
   else if (e.dataset.tdclose){ jrClose(+e.dataset.tdclose, parseFloat(e.dataset.px)); toast(fmtT(t('tdClosed'), {p:f2(parseFloat(e.dataset.px))})); renderToday(); }
 });
 document.querySelectorAll('#tdSrc button').forEach(b => b.onclick = () => { TD.src = b.dataset.s; try{ localStorage.setItem('tdSrc', TD.src); }catch(e){} renderToday(); });
@@ -3871,6 +3919,7 @@ function tdAllHtml(sg, L){
       const red = cd.close < cd.open;
       go = TD.src === 'btc' ? true : red && (TD.src === 'opt' || sg.side === r.sd);
       chip = `<span class="chip ${red ? 'r' : 'g'}">${red ? t('tdRed') : t('tdGreen')}</span>`;
+      if (go && r.sd === sg.side && fltEval(sg).fail) go = false;
       if (go && m > 0 && m >= cd.high){ go = false; chip += ` <span class="chip r">${t('lpCrossed')}</span>`; }
       if (go) lv = `<div class="mut sm">${t('e1')} <b>${f2(cd.close)}</b> · ${t('e2')} <b>${f2(cd.close + pct*(cd.high - cd.close))}</b> · SL <b class="neg">${f2(cd.high)}</b></div>`;
     }
@@ -4657,7 +4706,8 @@ function gateCheck(forOrder){
     ['gHeat', o.heat.now + newR <= o.hl*o.C + 1e-9],
     ['gMar', o.C > 0 && L*o.mpl <= o.C],
     ['gExp', hrsLeft() > 3],
-    ['gLive', !slBroken(sym, sl)]
+    ['gLive', !slBroken(sym, sl)],
+    ['gFlt', !(sg && fltEval(sg).fail)]
   ];
   if (forOrder){ g.push(['gArm', odArmed()], ['gMax', L <= Math.max(1, Math.floor(N('odMaxL')) || 1)], ['gDay', ordersToday < Math.max(1, Math.floor(N('odMaxD')) || 2)]); }
   return g.map(([k, ok]) => ({k, ok}));
@@ -5725,6 +5775,261 @@ function lotsWhy(){
   const why = o.bind.filter(k => nm[k]).map(k => k === 'capKelly' && o.rec === 0 ? t('lpNoEdge') : t(nm[k])).join(', ');
   return why ? `<div style="margin-left:22px">${fmtT(t('lpWhy'), {n:o.rec, w:why})}</div>` : '';
 }
+// ================= v9.1: open-trade safety (SL alert, expiry, double entry) =================
+function expMsOf(sym){ const p = String(sym || '').split('-'); return p.length === 4 && /^\d{6}$/.test(p[3]) && +p[2] > 0 ? parseExp(p[3]).getTime() : null; }
+function jrExpired(j){ const x = expMsOf(j.sym); return x !== null && Date.now() >= x; }
+
+// ---- stop-loss watch for every open sold option, not only the one on screen ----
+function slWatch(){
+  const out = [];
+  for (const j of JR.list){
+    if (j.exit != null || j.dir !== 'S' || !(j.sl > j.entry) || jrExpired(j)) continue;
+    const m = liveMark(j.sym);
+    if (!(m > 0)) continue;
+    const k = m >= j.sl ? 'hit' : (m - j.entry)/(j.sl - j.entry) >= 0.8 ? 'near' : null;
+    if (!k) continue;
+    const key = 'sl|' + j.id + '|' + k + '|' + j.sl;
+    if (FIRED.has(key)) continue;
+    FIRED.add(key);
+    out.push({k, j, m});
+    notify(t(k === 'hit' ? 'slaHit' : 'slaNear'), `${j.sym} · ${f2(m)} / SL ${f2(j.sl)}`);
+  }
+  return out;
+}
+setInterval(slWatch, 15000);
+
+// ---- expired trades: estimate the settlement value and let the user confirm ----
+const XP = {};
+function expiredPrice(sym){
+  if (sym in XP) return XP[sym];
+  XP[sym] = null;
+  const end = Math.floor(expMsOf(sym)/1000), p = sym.split('-'), K = +p[2];
+  api(`/v2/history/candles?resolution=1h&symbol=BTCUSD&start=${end - 7200}&end=${end}`).then(r => {
+    const c = (r.result || []).find(x => +x.time === end - 3600);
+    if (!c) return;
+    const s = +c.close;
+    XP[sym] = Math.round(Math.max(0, p[0] === 'C' ? s - K : K - s)*10)/10;
+    renderToday();
+  }).catch(() => { delete XP[sym]; });
+  return XP[sym];
+}
+function expiredHtml(j){
+  const v = expiredPrice(j.sym);
+  return `<div class="card"><div class="sec"><b>${j.sym}</b><span class="chip r">${t('xpChip')}</span></div>
+<div class="note" style="margin-top:0">${t(v === null || v === undefined ? 'xpAsk' : 'xpEst')}</div>
+<input type="number" step="0.1" min="0" data-xpx="${j.id}" value="${v === null || v === undefined ? '' : v}" placeholder="${t('xpPh')}">
+<button class="full mt" data-xclose="${j.id}">${t('xpClose')}</button></div>`;
+}
+function closeExpired(id){
+  const j = JR.list.find(x => x.id === id), el = document.querySelector('[data-xpx="' + id + '"]');
+  const px = el ? parseFloat(el.value) : NaN;
+  if (!j || !(px >= 0)){ toast(t('xpBad')); return; }
+  jrClose(id, px);
+  j.closedTs = expMsOf(j.sym) || j.closedTs; jrSave();
+  toast(fmtT(t('tdClosed'), {p:f2(px)})); renderToday();
+}
+
+// ---- the same trade tapped twice ----
+let dupArm = 0;
+function dupBlocked(second){
+  const sym = curSym(), px = +N(second ? 'e2' : 'e1').toFixed(1);
+  const dup = JR.list.some(j => j.exit == null && j.sym === sym && Math.abs(j.entry - px) < 0.05);
+  if (!dup || Date.now() - dupArm < 10000){ dupArm = 0; return false; }
+  dupArm = Date.now();
+  toast(t('dupMsg'));
+  return true;
+}
+// ================= v9.2: three switchable looks for the Today screen =================
+var LOOK = null, LKC = {};
+function lookNow(){
+  if (LOOK) return LOOK;
+  let v = null, th = null;
+  try{ v = localStorage.getItem('look'); th = localStorage.getItem('theme'); }catch(e){}
+  LOOK = v === '1' || v === '2' || v === '3' ? v : th === 'light' ? '2' : '1';
+  return LOOK;
+}
+function applyLook(){
+  const v = lookNow();
+  document.documentElement.setAttribute('data-look', v);
+  setTheme(v === '2' ? 'light' : 'dark');
+  try{ const m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', {1:'#0a0e17', 2:'#f3f5f9', 3:'#0c0c0e'}[v]); }catch(e){}
+  document.querySelectorAll('#lookSeg button').forEach(b => b.classList.toggle('on', b.dataset.lk === v));
+}
+function setLook(v){
+  LOOK = String(v);
+  try{ localStorage.setItem('look', LOOK); }catch(e){}
+  applyLook(); renderToday();
+}
+
+// ---- option candles with Sell 1 / Sell 2 / SL lines ----
+function lookCandles(sym, tf){
+  if (!sym) return [];
+  const k = sym + '|' + tf, c = LKC[k] || (LKC[k] = {ts:0, busy:false, arr:[]});
+  if (!c.busy && Date.now() - c.ts > 60000){
+    c.busy = true;
+    const end = Math.floor(Date.now()/1000);
+    api(`/v2/history/candles?resolution=${tf}&symbol=${encodeURIComponent('MARK:' + sym)}&start=${end - PER(tf)*24}&end=${end}`).then(j => {
+      const a = (j.result || []).sort((p, q) => p.time - q.time).slice(-24);
+      c.arr = a.map(x => ({o:+x.open, h:+x.high, l:+x.low, c:+x.close})).filter(x => x.o > 0 && x.h > 0 && x.l >= 0 && x.c > 0);
+      c.ts = Date.now(); c.busy = false; renderToday();
+    }).catch(() => { c.ts = Date.now(); c.busy = false; });
+  }
+  return c.arr;
+}
+function lookChartSvg(arr, lines){
+  if (!arr || !arr.length) return '';
+  const vals = arr.flatMap(x => [x.h, x.l]).concat(lines.map(l => l.v));
+  const lo = Math.min(...vals), hi = Math.max(...vals), rg = hi - lo || 1, y = v => (146 - (v - lo)/rg*132).toFixed(1), w = 262/arr.length;
+  let s = `<svg viewBox="0 0 326 160" width="100%" role="img" aria-label="${t('lkChart')}" style="display:block">`;
+  arr.forEach((k, i) => {
+    const x = (i + 0.5)*w, col = k.c >= k.o ? 'var(--grn)' : 'var(--red)';
+    s += `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${y(k.h)}" y2="${y(k.l)}" stroke="${col}" stroke-width="1.5"/><rect x="${(x - w*0.3).toFixed(1)}" y="${y(Math.max(k.o, k.c))}" width="${(w*0.6).toFixed(1)}" height="${Math.max(2, Math.abs(y(k.o) - y(k.c))).toFixed(1)}" rx="2" fill="${col}"/>`;
+  });
+  let last = -99;
+  for (const l of lines.slice().sort((a, b) => b.v - a.v)){
+    const yy = +y(l.v), ty = Math.max(yy - 3, last + 12);
+    last = ty;
+    s += `<line x1="0" x2="326" y1="${yy}" y2="${yy}" stroke="${l.c}" stroke-width="1.2" stroke-dasharray="5 4"/><text x="326" y="${ty.toFixed(1)}" text-anchor="end" font-size="11" font-weight="700" fill="${l.c}">${l.t}</text>`;
+  }
+  return s + '</svg>';
+}
+function lookRing(sg){
+  const tf = S.btcTf || S.tf, c = sg && sg.c, arr = c && BRK.arr[tf];
+  if (!arr) return '';
+  const red = +c.close < +c.open, d = red ? (+c.high - +c.close)/+c.close : (+c.close - +c.low)/+c.close, st = ssStats(arr, tf, red, BRK.H, d);
+  if (!st) return '';
+  const sc = Math.round(st.ok/st.n*100), col = sc >= 75 ? 'var(--grn)' : sc >= 55 ? 'var(--amb)' : 'var(--red)';
+  return `<svg width="76" height="76" viewBox="0 0 80 80" style="flex:none" role="img" aria-label="${t('lkScore')} ${sc}"><circle cx="40" cy="40" r="33" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="40" cy="40" r="33" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(207.3*sc/100).toFixed(0)} 208" transform="rotate(-90 40 40)"/><text x="40" y="43" text-anchor="middle" font-size="22" font-weight="800" fill="var(--tx)">${sc}</text><text x="40" y="58" text-anchor="middle" font-size="9" fill="var(--mut)">${t('lkScore')}</text></svg>`;
+}
+function lookTime(){
+  const r = tdCands().find(x => x.sym === curSym());
+  if (!r) return '';
+  const H = (parseExp(r.ex).getTime() - Date.now())/3600000;
+  if (!(H > 0)) return '';
+  const x = S.tick[r.sym], st = x ? optStats(r.sd, r.o, H, ivOf(x.quotes) || 0.5) : null;
+  const left = H >= 48 ? (H/24).toFixed(1) + ' ' + t('lkDays') : fmtT(t('lkHm'), {h:Math.floor(H), m:Math.floor(H%1*60)});
+  return `<div class="tiles mt"><div class="tile"><div class="l">${t('lkLeft')}</div><div class="v">${left}</div></div>${st ? `<div class="tile"><div class="l">${t('lkDecay')}</div><div class="v pos">−${f2(st.th)}</div><div class="s">${t('lkPerHr')}</div></div>` : ''}</div>`;
+}
+function lookLevels(o, v){
+  if (!o.go) return '';
+  if (v === '2'){
+    const row = (lbl, val, col) => `<div class="lkrow"><span><i style="background:${col}"></i>${lbl}</span><b style="color:${col}">${f2(val)}</b></div>`;
+    return `<div class="mt">${row(t('e1'), o.e1, 'var(--acc)')}${row(t('e2'), o.e2, 'var(--amb)')}${row(t('sl'), o.sl, 'var(--red)')}</div>`;
+  }
+  const tile = (lbl, val, col) => `<div class="tile"><div class="l">${lbl}</div><div class="v" style="color:${col}">${f2(val)}</div></div>`;
+  return `<div class="tiles mt">${tile(t('e1'), o.e1, 'var(--acc)')}${tile(t('e2'), o.e2, 'var(--amb)')}${tile(t('sl'), o.sl, 'var(--red)')}</div>`;
+}
+// 1: signal, chart, prices   2: signal, price list, chart   3: chart, signal, prices
+function lookHero(o){
+  const v = lookNow();
+  const head = `<div class="lkhead"><div style="min-width:0"><div class="mut sm">${o.sub}</div><div class="v big" style="font-size:26px;font-weight:800;margin:6px 0">${o.title}</div><div class="mut sm">${o.sym || '–'}</div></div>${lookRing(o.sg)}</div><div class="mt">${o.rows}</div>${o.warn}${o.pre}`;
+  const lines = o.go ? [{v:o.sl, c:'var(--red)', t:'SL ' + f2(o.sl)}, {v:o.e2, c:'var(--amb)', t:'S2 ' + f2(o.e2)}, {v:o.e1, c:'var(--acc)', t:'S1 ' + f2(o.e1)}].filter(l => l.v > 0) : [];
+  const svg = lookChartSvg(lookCandles(o.sym, S.btcTf || S.tf), lines), chart = svg ? `<div class="mt lkchart">${svg}</div>` : '';
+  const lv = lookLevels(o, v);
+  const body = v === '2' ? head + lv + chart : v === '3' ? chart + head + lv : head + chart + lv;
+  return `<div class="card hero td-${o.cls} lk${v}">${body}${o.rest}${lookTime()}${o.gate}<div class="note">${o.next}</div></div>`;
+}
+document.querySelectorAll('#lookSeg button').forEach(b => b.onclick = () => setLook(b.dataset.lk));
+$('themeBtn').onclick = () => setLook(lookNow() === '3' ? 1 : +lookNow() + 1);
+applyLook();
+// ================= v9.3: candlestick filters A-D, each switchable =================
+var FL = null, FLC = {}, FLOPEN = false;
+function fltCfg(){
+  if (FL) return FL;
+  let v = null; try{ v = JSON.parse(localStorage.getItem('flt') || 'null'); }catch(e){}
+  return FL = Object.assign({A:true, B:false, C:true, D:true}, v || {});
+}
+function fltSet(k){
+  const f = fltCfg(); f[k] = !f[k];
+  try{ localStorage.setItem('flt', JSON.stringify(f)); }catch(e){}
+  renderToday();
+}
+const fltNum = c => ({time:+c.time, open:+c.open, high:+c.high, low:+c.low, close:+c.close});
+function fltCandles(tf){
+  const c = FLC[tf] || (FLC[tf] = {ts:0, busy:false, arr:null});
+  if (!c.busy && Date.now() - c.ts > 60000){
+    c.busy = true;
+    const end = Math.floor(Date.now()/1000);
+    api(`/v2/history/candles?resolution=${tf}&symbol=BTCUSD&start=${end - PER(tf)*60}&end=${end}`).then(j => {
+      c.arr = (j.result || []).map(fltNum).sort((a, b) => a.time - b.time);
+      c.ts = Date.now(); c.busy = false; renderToday();
+    }).catch(() => { c.ts = Date.now(); c.busy = false; });
+  }
+  return c.arr;
+}
+// pure checks: c = signal candle, p = candle before it, d = previous day's candle
+function fltBody(c){ const r = c.high - c.low; return r > 0 && Math.abs(c.close - c.open)/r >= 0.5; }
+function fltEngulf(c, p){
+  return c.close < c.open ? p.close > p.open && c.close < p.open : p.close < p.open && c.close > p.open;
+}
+function fltDaily(c, d){ return (c.close < c.open) === (d.close < d.open); }
+
+function fltEval(sg){
+  const f = fltCfg(), out = {items:[], fail:false};
+  if (!sg || !sg.c) return out;
+  const tf = S.btcTf || S.tf, c = fltNum(sg.c);
+  if (f.A) out.items.push({k:'A', ok:fltBody(c)});
+  if (f.B){ const a = fltCandles(tf), p = a && a.filter(x => x.time < c.time).pop(); out.items.push({k:'B', ok:p ? fltEngulf(c, p) : null}); }
+  if (f.C && tf !== '1d'){
+    const a = fltCandles('1d'), d = a && a.filter(x => x.time + 86400 <= c.time + PER(tf)).pop();
+    out.items.push({k:'C', ok:d ? fltDaily(c, d) : null});
+  }
+  out.fail = out.items.some(x => x.ok === false);
+  return out;
+}
+function fltChips(r){
+  if (!r.items.length) return '';
+  return `<div style="margin-top:8px">${r.items.map(x => `<span class="chip ${x.ok === true ? 'g' : x.ok === false ? 'r' : ''}">${x.ok === true ? '✓' : x.ok === false ? '✗' : '…'} ${t('fl' + x.k)}</span>`).join(' ')}</div>`;
+}
+// D: a later 4H candle closed beyond the signal candle of an open sold option
+function fltExit(j, arr){
+  if (!arr || j.dir !== 'S' || !j.ts) return false;
+  const per = 14400, sig = arr.filter(x => (x.time + per)*1000 <= j.ts).pop();
+  if (!sig) return false;
+  const later = arr.filter(x => x.time > sig.time && (x.time + per)*1000 <= Date.now());
+  return later.some(x => String(j.sym)[0] === 'C' ? x.close > sig.high : x.close < sig.low);
+}
+function fltExitHtml(j){
+  return fltCfg().D && fltExit(j, fltCandles('4h')) ? `<div class="warnbox mt">${t('flExit')}</div>` : '';
+}
+// how often the signal candle's high/low stayed unbroken for H hours, with and without each filter
+function fltStats(arr, tf, red, H, use){
+  if (!arr || arr.length < 120) return null;
+  const per = PER(tf), m = Math.max(1, Math.round(H*3600/per)), days = {};
+  for (const x of arr){
+    const k = Math.floor(x.time/86400), d = days[k] || (days[k] = {open:+x.open, close:+x.close, n:0});
+    d.close = +x.close; d.n++;
+  }
+  let n = 0, ok = 0;
+  for (let i = 1; i < arr.length - m - 1; i++){
+    const c = fltNum(arr[i]); if ((c.close < c.open) !== red) continue;
+    if (use.includes('A') && !fltBody(c)) continue;
+    if (use.includes('B') && !fltEngulf(c, fltNum(arr[i - 1]))) continue;
+    if (use.includes('C') && tf !== '1d'){
+      const d = days[Math.floor((c.time + per)/86400) - 1];
+      if (!d || d.n < 86400/per || !fltDaily(c, d)) continue;
+    }
+    let brk = false;
+    for (let j = i + 1; j <= i + m; j++){ if (red ? +arr[j].high >= c.high : +arr[j].low <= c.low){ brk = true; break; } }
+    n++; if (!brk) ok++;
+  }
+  return {n, ok, pct:n ? Math.round(ok/n*100) : null};
+}
+function fltPanelHtml(sg){
+  const f = fltCfg(), tf = S.btcTf || S.tf, c = sg && sg.c, arr = BRK.arr[tf];
+  const btns = ['A', 'B', 'C', 'D'].map(k => `<button class="full mt" data-flt="${k}" aria-pressed="${!!f[k]}" style="text-align:left">${f[k] ? '✅' : '⬜'} <b>${k} · ${t('fl' + k)}</b><div class="mut sm">${t('fl' + k + 'd')}</div></button>`).join('');
+  let tbl = `<div class="note">${t('flNoData')}</div>`;
+  if (c && arr && arr.length >= 120){
+    const red = +c.close < +c.open, on = ['A', 'B', 'C'].filter(k => f[k]);
+    const row = (lbl, use) => { const s = fltStats(arr, tf, red, BRK.H, use); return `<div class="kv"><span>${lbl}</span><b>${s.n ? s.pct + '% · ' + s.n : '–'}${s.n && s.n < 30 ? ' ⚠' : ''}</b></div>`; };
+    tbl = `<div class="mt"><b>${fmtT(t('flCmp'), {h:BRK.H})}</b>${row(t('flNone'), [])}${row('A', ['A'])}${row('B', ['B'])}${row('C', ['C'])}${on.length > 1 ? row(on.join(' + '), on) : ''}</div><div class="note">${t('flNote')}</div>`;
+  }
+  return `<details class="acc" style="margin:8px 0"${FLOPEN ? ' open' : ''} ontoggle="FLOPEN=this.open"><summary>${t('flH')}</summary>${btns}${tbl}</details>`;
+}
+$('tdBody').addEventListener('click', ev => {
+  const e = ev.target && ev.target.closest ? ev.target.closest('button[data-flt]') : null;
+  if (e) fltSet(e.dataset.flt);
+});
 
 
 // ---------- settings (auto-save) ----------
