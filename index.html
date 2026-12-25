@@ -264,7 +264,7 @@ body.cockon{overflow:hidden}
   <div class="card">
     <label data-i="tdSrcL"></label>
     <div class="seg" id="tdSrc"><button data-s="btc" data-i="tdBtc"></button><button data-s="opt" data-i="tdOpt"></button><button data-s="both" class="on" data-i="tdBoth"></button></div>
-    <div class="seg" id="tdTf" style="margin-top:6px"><button data-tf="1h">1H</button><button data-tf="4h" class="on">4H</button><button data-tf="1d">1D</button></div>
+    <div class="seg" id="tdTf" style="margin-top:6px"><button data-tf="15m">15m</button><button data-tf="1h">1H</button><button data-tf="4h" class="on">4H</button><button data-tf="1d">1D</button></div>
   </div>
   <button class="full" id="cockOpen" data-i="ckOpen" style="margin-bottom:10px"></button>
 </section>
@@ -356,7 +356,7 @@ body.cockon{overflow:hidden}
 <section id="v-trade" class="view cols">
   <div class="card hero">
     <div class="sec"><h2 data-i="sigH"></h2>
-      <div class="seg sm" id="tfSeg"><button data-tf="1h">1H</button><button data-tf="4h" class="on">4H</button><button data-tf="1d">1D</button></div>
+      <div class="seg sm" id="tfSeg"><button data-tf="15m">15m</button><button data-tf="1h">1H</button><button data-tf="4h" class="on">4H</button><button data-tf="1d">1D</button></div>
     </div>
     <div class="sigrow"><span id="btcChip" class="chip">–</span><span id="btcTime" class="mut sm"></span></div>
     <div class="tiles t4">
@@ -2041,6 +2041,46 @@ Object.assign(I18N.en, {
   flCmp:'Past data: candle unbroken for {h}h · samples', flNone:'No filter', flNoData:'Loading past data for the comparison.',
   flNote:'Measured on BTC candles, not option profit. ⚠ means fewer than 30 samples. No guarantee.'
 });
+Object.assign(I18N.mr, {
+  flE:'4H दिशा', flF:'लो तुटला', flG:'लांब विक', flH:'अति मोठी नाही',
+  flEd:'आधीची 4H कॅन्डल त्याच रंगाची', flFd:'15m कॅन्डल लोच्या खाली (PUT साठी हायच्या वर) बंद', flGd:'वरची विक (PUT साठी खालची) बॉडीच्या दुप्पट', flHd:'मागील 20 च्या सरासरीच्या 2 पटीपेक्षा लहान',
+  flGA:'A (मोठी बॉडी) आणि G (लांब विक) एकत्र जुळू शकत नाहीत, म्हणून एक चालू केला की दुसरा बंद होतो.', flLow:'E–H साठी वर 15m किंवा 1H निवडा.',
+  bmH:'बॅकटेस्ट आणि टाइम मशीन', bmRun:'सक्सेस रेशो काढा', bmLoad:'जुना डेटा आणतोय…', bmHead:'मागील {d} दिवस ({tf}): जिंकले % · ट्रेड · निव्वळ',
+  bmNote:'1+1 लॉट, फी धरून. ऑप्शनचे भाव मॉडेलने काढलेले आहेत, खरे नाहीत. ऑप्शन कॅन्डलचा रंग आणि D नियम यात नाहीत. ⚠ म्हणजे 30 पेक्षा कमी ट्रेड.',
+  tmH:'🕰 टाइम मशीन: पुढे काय होऊ शकतं', tmIn:'पुढील {h} तास', tmN:'अशा {n} जुन्या कॅन्डल', tmDir:'खाली {d}% · वर {u}%', tmRange:'बहुतेक वेळा {lo} ते {hi} (मधला {mid})', tmFew:'पुरेशी उदाहरणं नाहीत',
+  tmNote:'हा भूतकाळावरून अंदाज आहे, भविष्य नाही. 10 पैकी साधारण 2 वेळा भाव या पट्ट्याबाहेर गेला.'
+});
+Object.assign(I18N.en, {
+  flE:'4H direction', flF:'Low broken', flG:'Long wick', flH:'Not oversized',
+  flEd:'Previous 4H candle has the same colour', flFd:'A 15m candle closes below the low (above the high for PUT)', flGd:'Upper wick (lower for PUT) twice the body', flHd:'Smaller than twice the average of the last 20',
+  flGA:'A (big body) and G (long wick) cannot both match, so switching one on turns the other off.', flLow:'Pick 15m or 1H above for E–H.',
+  bmH:'Backtest and time machine', bmRun:'Calculate success ratio', bmLoad:'Loading past data…', bmHead:'Last {d} days ({tf}): win % · trades · net',
+  bmNote:'1+1 lots, after fees. Option prices come from a model, not real quotes. Option candle colour and rule D are not included. ⚠ means under 30 trades.',
+  tmH:'🕰 Time machine: what may happen next', tmIn:'Next {h} hours', tmN:'{n} similar past candles', tmDir:'Down {d}% · Up {u}%', tmRange:'Mostly {lo} to {hi} (middle {mid})', tmFew:'Not enough examples',
+  tmNote:'An estimate from the past, not the future. About 2 times in 10 price ended outside this range.'
+});
+Object.assign(I18N.mr, {
+  pbH:'नफा लवकर बुक करा', pbOff:'बंद', pbOne:'फक्त Sell1 भरला तर इथे परत घ्या', pbTwo:'दोन्ही भरले तर इथे परत घ्या',
+  pbSub:'% म्हणजे विकलेल्या प्रीमियमपैकी किती नफा घ्यायचा. ऑर्डर तुम्हालाच Delta वर द्यावी लागेल. ॲप उघडं असतानाच सूचना येईल.',
+  pbHit:'💰 नफा बुक करा: {sym} आता {m}, लक्ष्य {t}', pbNote:'नफा बुक करण्याची वेळ',
+  hgH:'🛡 संरक्षण (हेज)', hgBuy:'आधी हा विकत घ्या', hgPrice:'अंदाजे भाव', hgLots:'लॉट (दोन्ही Sell भरले तर)', hgNet:'निव्वळ प्रीमियम', hgMax:'एक्सपायरीला जास्तीत जास्त तोटा',
+  hgSub:'आधी विकत घ्या, मग विका. बंद करताना आधी विकलेला बंद करा. एकच Sell भरला तर अर्धेच लॉट लागतात. फी यात नाही, आणि हेज जर्नलमध्ये धरला जात नाही.',
+  hgBad:'हेज इतका महाग आहे की निव्वळ प्रीमियम उरत नाही. हा ट्रेड टाळलेला बरा.', hgNone:'योग्य दूरचा स्ट्राइक सापडला नाही.',
+  tsOld:'जुना अर्धा', tsNew:'नवा अर्धा', tsV_both:'✓ दोन्ही भागांत सुधारणा', tsV_one:'फक्त एका भागात सुधारणा', tsV_no:'✗ सुधारणा नाही', tsV_few:'⚠ ट्रेड कमी, निर्णय नको',
+  tsRule:'सुधारणा = फिल्टर नसतानापेक्षा प्रति ट्रेड निकाल चांगला. याचा अर्थ नफा असा होत नाही.',
+  tsOtm:'स्ट्राइक किती दूर?', tsWith:'चालू फिल्टर: {f}', tsAway:'{o}% दूर', tsBook:'नफा बुकिंग तुलना', tsAt:'{b}% वर बुक'
+});
+Object.assign(I18N.en, {
+  pbH:'Book profit early', pbOff:'Off', pbOne:'Buy back here if only Sell1 filled', pbTwo:'Buy back here if both filled',
+  pbSub:'% is how much of the sold premium to keep. You place the order on Delta yourself. Alerts come only while the app is open.',
+  pbHit:'💰 Book profit: {sym} is {m}, target {t}', pbNote:'Time to book profit',
+  hgH:'🛡 Protection (hedge)', hgBuy:'Buy this first', hgPrice:'Approx price', hgLots:'Lots (if both sells fill)', hgNet:'Net premium', hgMax:'Max loss at expiry',
+  hgSub:'Buy first, then sell. When closing, close the sold one first. If only one sell fills you need half the lots. Fees not included, and the journal does not track the hedge.',
+  hgBad:'The hedge costs so much that no net premium is left. Better to skip this trade.', hgNone:'No suitable farther strike found.',
+  tsOld:'Older half', tsNew:'Newer half', tsV_both:'✓ Better in both halves', tsV_one:'Better in one half only', tsV_no:'✗ No improvement', tsV_few:'⚠ Too few trades to judge',
+  tsRule:'Better = higher result per trade than with no filter. It does not mean profit.',
+  tsOtm:'How far is the strike?', tsWith:'Filters on: {f}', tsAway:'{o}% away', tsBook:'Profit booking compared', tsAt:'Book at {b}%'
+});
 
 // ---------- helpers ----------
 const VIEWS = ['today','brk','orders','ruin','proof','payoff','arena','dash','trade','decay','cdl','risk','otm','test','journal','data'];
@@ -2379,7 +2419,7 @@ function syncLegs(){ document.querySelectorAll('#rkLegs button').forEach(b => b.
 
 // ---------- BACKTEST ----------
 const BT = {tf:'4h', running:false, data:null};
-const BTPER = {'1h':3600, '4h':14400, '1d':86400};
+const BTPER = {'15m':900, '1h':3600, '4h':14400, '1d':86400};
 function fmtT(s, o){ return String(s).replace(/\{(\w+)\}/g, (m, k) => (o && o[k] !== undefined) ? o[k] : m); }
 function setProg(s){ $('btProg').textContent = s; }
 function syncBtTf(){ document.querySelectorAll('#btTf button').forEach(b => b.classList.toggle('on', b.dataset.tf === BT.tf)); }
@@ -2414,14 +2454,15 @@ function btOne(sd, sig, map, P){
   const SL = bs(sd, extreme, K, tmid, P.iv);
   if (!(E1 >= 0.5) || !(SL > E1*1.1)) return {skip:'room'};
   const E2 = E1 + P.pct*(SL - E1);
-  const TP = P.tp > 0 ? Math.max(E1 - P.tp*(SL - E1), 0.01) : 0;
+  const TP = P.book > 0 ? E1*(1 - P.book) : P.tp > 0 ? Math.max(E1 - P.tp*(SL - E1), 0.01) : 0;
   let filled2 = false, filled2ns = false, exit = null, reason = 'EXP', last = null;
-  for (let k = entryMs/1000; k < expMs/1000; k += 3600){
+  const step = P.step || 3600;
+  for (let k = entryMs/1000; k < expMs/1000; k += step){
     const c = map.get(k);
     if (!c) return {skip:'gap'};
     last = c;
     const adv = sd === 'C' ? c.high : c.low, fav = sd === 'C' ? c.low : c.high;
-    const Tm = (expMs/1000 - (k + 1800))/3600/8760;
+    const Tm = (expMs/1000 - (k + step/2))/3600/8760;
     const pa = bs(sd, adv, K, Tm, P.iv), pf = bs(sd, fav, K, Tm, P.iv);
     if (pa >= E2) filled2ns = true;
     if (exit === null){
@@ -3809,7 +3850,7 @@ function renderToday(){
   document.querySelectorAll('#tdTf button').forEach(b => b.classList.toggle('on', b.dataset.tf === S.tf));
   const sg = tdSignal(), tf = (S.btcTf || S.tf).toUpperCase(), L = Math.max(1, Math.floor(N('lots')) || 1);
   const li = limInfo();
-  let h = (typeof avWarnHtml === 'function' ? avWarnHtml() : '') + (typeof staleHtml === 'function' ? staleHtml() : '') + (li && li.k !== 'limOk' ? li.html : '');
+  let h = (typeof avWarnHtml === 'function' ? avWarnHtml() : '') + (typeof staleHtml === 'function' ? staleHtml() : '') + (li && li.k !== 'limOk' ? li.html : '') + pbOpenHtml();
   if (!sg){ box.innerHTML = h + `<div class="note">${t('tdWaitData')}</div>`; return; }
   const sdName = sg.side === 'C' ? 'CALL' : 'PUT';
   const cch = sg.c.open > 0 ? (sg.c.close/sg.c.open - 1)*100 : 0, och = N('oo') > 0 ? (N('oc')/N('oo') - 1)*100 : 0;
@@ -3829,7 +3870,7 @@ function renderToday(){
   const per = PER(S.btcTf || S.tf)*1000, nx = (Math.floor(Date.now()/per) + 1)*per, left = Math.max(0, nx - Date.now());
   const nextTxt = fmtT(t('tdNextIn'), {h:Math.floor(left/3600000), m:Math.floor(left%3600000/60000), tf, c:clkT(nx)});
   h += lookHero({cls:T[2], sub:t(T[1]), title:fmtT(t(T[0]), {sd:sdName}), sym:curSym(), rows:rowsC + fltChips(flt), warn, pre, go, e1, e2, sl, L, sg, rest:lv, gate:gateHtml(), next:`${t('tdNext')}: ${nextTxt}`});
-  h += fltPanelHtml(sg);
+  h += hgHtml(T[2] === 'go', curSym(), e1, e2, L) + pbHtml(T[2] === 'go', e1, e2) + fltPanelHtml(sg) + btmHtml(sg);
   // every expiry at once: same OTM %, same side, with each option's own candle and levels
   h += (typeof ivHtml === 'function' ? `<details class="acc" style="margin:8px 0"${TD.more ? ' open' : ''} ontoggle="TD.more=this.open"><summary>${t('tdMoreH')}</summary>` + ssHtml(sg) + ivHtml() + sgHtml(sg) + cnHtml() + '</details>' : '');
   h += tdAllHtml(sg, L);
@@ -5937,10 +5978,12 @@ var FL = null, FLC = {}, FLOPEN = false;
 function fltCfg(){
   if (FL) return FL;
   let v = null; try{ v = JSON.parse(localStorage.getItem('flt') || 'null'); }catch(e){}
-  return FL = Object.assign({A:true, B:false, C:true, D:true}, v || {});
+  return FL = Object.assign({A:true, B:false, C:true, D:true, E:true, F:true, G:false, H:true}, v || {});
 }
 function fltSet(k){
   const f = fltCfg(); f[k] = !f[k];
+  if (f[k] && k === 'A') f.G = false;
+  if (f[k] && k === 'G') f.A = false;
   try{ localStorage.setItem('flt', JSON.stringify(f)); }catch(e){}
   renderToday();
 }
@@ -5974,12 +6017,26 @@ function fltEval(sg){
     const a = fltCandles('1d'), d = a && a.filter(x => x.time + 86400 <= c.time + PER(tf)).pop();
     out.items.push({k:'C', ok:d ? fltDaily(c, d) : null});
   }
+  if (tf === '15m' || tf === '1h'){
+    if (f.E){ const a = fltCandles('4h'), h = a && a.filter(x => x.time + 14400 <= c.time + PER(tf)).pop(); out.items.push({k:'E', ok:h ? fltDaily(c, h) : null}); }
+    if (f.F){
+      const a = fltCandles('15m'); let ok = null, wait = false;
+      if (a && tf === '15m'){ const p = a.filter(x => x.time < c.time).pop(); ok = p ? fltBreak(c, c, p) : null; }
+      else if (a){
+        const w = a.filter(x => x.time >= c.time + PER(tf) && (x.time + 900)*1000 <= Date.now()).slice(0, 4);
+        ok = w.some(x => fltBreak(c, x, c)); wait = !ok && w.length < 4;
+      }
+      out.items.push({k:'F', ok, wait});
+    }
+    if (f.G) out.items.push({k:'G', ok:fltWick(c)});
+    if (f.H){ const a = fltCandles(tf), prev = a ? a.filter(x => x.time < c.time).slice(-20) : []; out.items.push({k:'H', ok:prev.length >= 20 ? fltSize(c, prev) : null}); }
+  }
   out.fail = out.items.some(x => x.ok === false);
   return out;
 }
 function fltChips(r){
   if (!r.items.length) return '';
-  return `<div style="margin-top:8px">${r.items.map(x => `<span class="chip ${x.ok === true ? 'g' : x.ok === false ? 'r' : ''}">${x.ok === true ? '✓' : x.ok === false ? '✗' : '…'} ${t('fl' + x.k)}</span>`).join(' ')}</div>`;
+  return `<div style="margin-top:8px">${r.items.map(x => `<span class="chip ${x.ok === true ? 'g' : x.ok === false ? 'r' : ''}">${x.ok === true ? '✓' : x.wait ? '⏳' : x.ok === false ? '✗' : '…'} ${t('fl' + x.k)}</span>`).join(' ')}</div>`;
 }
 // D: a later 4H candle closed beyond the signal candle of an open sold option
 function fltExit(j, arr){
@@ -6017,18 +6074,228 @@ function fltStats(arr, tf, red, H, use){
 }
 function fltPanelHtml(sg){
   const f = fltCfg(), tf = S.btcTf || S.tf, c = sg && sg.c, arr = BRK.arr[tf];
-  const btns = ['A', 'B', 'C', 'D'].map(k => `<button class="full mt" data-flt="${k}" aria-pressed="${!!f[k]}" style="text-align:left">${f[k] ? '✅' : '⬜'} <b>${k} · ${t('fl' + k)}</b><div class="mut sm">${t('fl' + k + 'd')}</div></button>`).join('');
+  const low = tf === '15m' || tf === '1h';
+  const btns = (low ? ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'] : ['A', 'B', 'C', 'D']).map(k => `<button class="full mt" data-flt="${k}" aria-pressed="${!!f[k]}" style="text-align:left">${f[k] ? '✅' : '⬜'} <b>${k} · ${t('fl' + k)}</b><div class="mut sm">${t('fl' + k + 'd')}</div></button>`).join('');
   let tbl = `<div class="note">${t('flNoData')}</div>`;
   if (c && arr && arr.length >= 120){
     const red = +c.close < +c.open, on = ['A', 'B', 'C'].filter(k => f[k]);
     const row = (lbl, use) => { const s = fltStats(arr, tf, red, BRK.H, use); return `<div class="kv"><span>${lbl}</span><b>${s.n ? s.pct + '% · ' + s.n : '–'}${s.n && s.n < 30 ? ' ⚠' : ''}</b></div>`; };
     tbl = `<div class="mt"><b>${fmtT(t('flCmp'), {h:BRK.H})}</b>${row(t('flNone'), [])}${row('A', ['A'])}${row('B', ['B'])}${row('C', ['C'])}${on.length > 1 ? row(on.join(' + '), on) : ''}</div><div class="note">${t('flNote')}</div>`;
   }
-  return `<details class="acc" style="margin:8px 0"${FLOPEN ? ' open' : ''} ontoggle="FLOPEN=this.open"><summary>${t('flH')}</summary>${btns}${tbl}</details>`;
+  return `<details class="acc" style="margin:8px 0"${FLOPEN ? ' open' : ''} ontoggle="FLOPEN=this.open"><summary>${t('flH')}</summary>${btns}<div class="note">${t(low ? 'flGA' : 'flLow')}</div>${tbl}</details>`;
 }
 $('tdBody').addEventListener('click', ev => {
   const e = ev.target && ev.target.closest ? ev.target.closest('button[data-flt]') : null;
   if (e) fltSet(e.dataset.flt);
+});
+// ================= v9.4: filters E-H, success ratio on real history, "time machine" =================
+// b = the signal candle, x = a candle that should close beyond ref's low (red signal) or high (green)
+function fltBreak(b, x, ref){ return b.close < b.open ? x.close < ref.low : x.close > ref.high; }
+function fltWick(c){
+  const body = Math.max(Math.abs(c.close - c.open), (c.high - c.low)*0.02);
+  return (c.close < c.open ? c.high - Math.max(c.open, c.close) : Math.min(c.open, c.close) - c.low) >= 2*body;
+}
+function fltSize(c, prev){ const avg = prev.reduce((a, x) => a + (x.high - x.low), 0)/prev.length; return avg > 0 && c.high - c.low <= 2*avg; }
+
+// ---- success ratio: replay the trade rule on past candles, premiums from the option model ----
+var BR = {busy:false, key:'', rows:null, err:false, open:false};
+const btmKeys = tf => (tf === '15m' || tf === '1h' ? ['A', 'B', 'C', 'E', 'F', 'G', 'H'] : ['A', 'B', 'C']);
+function btmSim(D, use, P){
+  const per = BTPER[D.tf], tr = [], dayPer = 86400/per;
+  const days = {};
+  for (const x of D.sig){ const k = Math.floor(x.time/86400), d = days[k] || (days[k] = {open:x.open, close:x.close, n:0}); d.close = x.close; d.n++; }
+  let i4 = 0, i15 = 0;
+  for (let i = 20; i < D.sig.length; i++){
+    const c = D.sig[i];
+    if (c.time + per > D.end) continue;
+    const red = c.close < c.open;
+    if (c.close === c.open) continue;
+    if (use.includes('A') && !fltBody(c)) continue;
+    if (use.includes('B') && !fltEngulf(c, D.sig[i - 1])) continue;
+    if (use.includes('C') && D.tf !== '1d'){ const d = days[Math.floor((c.time + per)/86400) - 1]; if (!d || d.n < dayPer || !fltDaily(c, d)) continue; }
+    if (use.includes('E')){
+      while (i4 < D.h4.length && D.h4[i4].time + 14400 <= c.time + per) i4++;
+      if (!i4 || !fltDaily(c, D.h4[i4 - 1])) continue;
+    }
+    if (use.includes('G') && !fltWick(c)) continue;
+    if (use.includes('H') && !fltSize(c, D.sig.slice(i - 20, i))) continue;
+    let entry = c.time + per, price = c.close;
+    if (use.includes('F')){
+      if (D.tf === '15m'){ if (!fltBreak(c, c, D.sig[i - 1])) continue; }
+      else {
+        while (i15 < D.m15.length && D.m15[i15].time < c.time + per) i15++;
+        const hit = D.m15.slice(i15, i15 + 4).find(x => x.time < c.time + 2*per && fltBreak(c, x, c));
+        if (!hit) continue;
+        entry = hit.time + 900; price = hit.close;
+      }
+    }
+    const entryMs = entry*1000;
+    if (entry < D.start + 86400 || nextExpiry(entryMs, P.minH)/1000 > D.lastEnd) continue;
+    // a 1H+F entry falls on a quarter hour, so that trade has to be replayed on 15m candles
+    const q = use.includes('F') && D.tf === '1h';
+    if (q && !D.map15) D.map15 = new Map(D.m15.map(x => [x.time, x]));
+    const r = btOne(red ? 'C' : 'P', {entryMs, openMs:c.time*1000, closeMs:(c.time + per)*1000, close:price, high:c.high, low:c.low}, q ? D.map15 : D.map, q ? Object.assign({}, P, {step:900}) : P);
+    if (!r.skip) tr.push(r);
+  }
+  return tr;
+}
+function btmSummary(tr){
+  let win = 0, net = 0, filled = 0;
+  for (const x of tr){ const p = x.pnl - btFee(x); net += p; if (p > 0) win++; }
+  return {n:tr.length, wr:tr.length ? Math.round(win/tr.length*100) : null, net};
+}
+function btmRows(D, P){
+  const f = fltCfg(), keys = btmKeys(D.tf), on = keys.filter(k => f[k]);
+  const sets = [[]].concat(keys.map(k => [k]));
+  if (on.length > 1) sets.push(on);
+  const rows = sets.map(use => { const tr = btmSim(D, use, P); return Object.assign({use}, btmSummary(tr), tsSplit(tr, D)); });
+  rows.forEach((r, i) => { r.v = i ? tsVerdict(rows[0], r) : ''; });
+  return rows;
+}
+async function btmRun(){
+  if (BR.busy) return;
+  const tf = S.btcTf || S.tf;
+  BR.busy = true; BR.err = false; BR.rows = null; BR.key = tf; renderToday();
+  try{
+    const days = tf === '15m' ? 30 : tf === '1d' ? 180 : 60, end = Math.floor(Date.now()/1000), start = end - (days + 2)*86400;
+    const low = tf === '15m' || tf === '1h';
+    const sig = await btFetch(tf, start, end);
+    const h4 = low ? await btFetch('4h', start, end) : [];
+    const m15 = tf === '1h' ? await btFetch('15m', start, end) : [];
+    const path = tf === '15m' ? sig : await btFetch('1h', start, end);
+    const per = BTPER[tf === '15m' ? '15m' : '1h'];
+    const D = {tf, days, start, end, sig, h4, m15, map:new Map(path.map(c => [c.time, c])), lastEnd:path.length ? path[path.length - 1].time + per : 0};
+    const P = Object.assign(btParams(), {step:per, tp:0});
+    BR.rows = btmRows(D, P); BR.ex = tsExtra(D, P); BR.days = days;
+  }catch(e){ BR.err = true; }
+  BR.busy = false; renderToday();
+}
+function btmTable(){
+  if (BR.busy) return `<div class="note">${t('bmLoad')}</div>`;
+  if (BR.err) return `<div class="warnbox mt">${t('apiErr')}</div>`;
+  if (!BR.rows || BR.key !== (S.btcTf || S.tf)) return '';
+  return `<div class="mt"><b>${fmtT(t('bmHead'), {d:BR.days, tf:BR.key})}</b></div>` + BR.rows.map(r => `<div class="kv"><span>${r.use.length ? r.use.join(' + ') : t('flNone')}</span><b class="${r.n ? cls(r.net) : 'mut'}">${tsCell(r)}</b></div>${r.n ? `<div class="note">${t('tsOld')}: ${tsCell(r.old)}<br>${t('tsNew')}: ${tsCell(r.neu)}${r.v ? `<br><b class="${r.v === 'both' ? 'pos' : r.v === 'no' ? 'neg' : 'mut'}">${t('tsV_' + r.v)}</b>` : ''}</div>` : ''}`).join('') + `<div class="note">${t('tsRule')} ${t('bmNote')}</div>` + tsHtml(BR.ex);
+}
+// ---- time machine: what happened after candles that looked like this one ----
+function btmFuture(arr, c, hours){
+  if (!arr || arr.length < 120) return null;
+  const per = arr[1].time - arr[0].time, red = c.close < c.open, body = x => (x.high - x.low) > 0 ? Math.abs(x.close - x.open)/(x.high - x.low) : 0;
+  const rel = c.close > 0 ? (c.high - c.low)/c.close : 0, cb = body(c);
+  return hours.map(h => {
+    const m = Math.max(1, Math.round(h*3600/per)), mv = [];
+    for (let i = 0; i < arr.length - m; i++){
+      const x = arr[i], r = (x.high - x.low)/x.close;
+      if ((x.close < x.open) !== red || x.time === c.time || Math.abs(body(x) - cb) > 0.2 || r < rel*0.6 || r > rel*1.6) continue;
+      mv.push(arr[i + m].close/x.close - 1);
+    }
+    mv.sort((a, b) => a - b);
+    const q = p => mv[Math.min(mv.length - 1, Math.floor(p*mv.length))];
+    return mv.length < 10 ? {h, n:mv.length} : {h, n:mv.length, down:Math.round(mv.filter(v => v < 0).length/mv.length*100), lo:q(0.1), mid:q(0.5), hi:q(0.9)};
+  });
+}
+function btmFutureHtml(sg){
+  const tf = S.btcTf || S.tf, c = sg && sg.c, arr = BRK.arr[tf];
+  const rows = c && S.spot > 0 ? btmFuture(arr, fltNum(c), [4, 12, 24]) : null;
+  if (!rows) return `<div class="note">${t('flNoData')}</div>`;
+  const px = v => fK(S.spot*(1 + v));
+  return rows.map(r => r.down === undefined ? `<div class="kv"><span>${fmtT(t('tmIn'), {h:r.h})}</span><b class="mut">${t('tmFew')}</b></div>`
+    : `<div class="tile mt"><div class="l">${fmtT(t('tmIn'), {h:r.h})} · ${fmtT(t('tmN'), {n:r.n})}${r.n < 30 ? ' ⚠' : ''}</div><div class="v">${fmtT(t('tmDir'), {d:r.down, u:100 - r.down})}</div><div class="s">${fmtT(t('tmRange'), {lo:px(r.lo), mid:px(r.mid), hi:px(r.hi)})}</div></div>`).join('') + `<div class="note">${t('tmNote')}</div>`;
+}
+function btmHtml(sg){
+  return `<details class="acc" style="margin:8px 0"${BR.open ? ' open' : ''} ontoggle="BR.open=this.open"><summary>${t('bmH')}</summary>
+<button class="pri full mt" data-btm="1"${BR.busy ? ' disabled' : ''}>${t('bmRun')}</button>${btmTable()}
+<div class="mt"><b>${t('tmH')}</b></div>${btmFutureHtml(sg)}</details>`;
+}
+$('tdBody').addEventListener('click', ev => {
+  if (ev.target && ev.target.closest && ev.target.closest('button[data-btm]')) btmRun();
+});
+// ================= v9.5: book profit early, protective hedge, strike compare, two-half test =================
+// pct = share of the sold premium to keep; 0 = off
+var PB = (() => { try{ const v = localStorage.getItem('pb'); return v === null ? 60 : +v || 0; }catch(e){ return 60; } })();
+var HG = {open:false};
+const pbTarget = (entry, pct) => pct > 0 && entry > 0 ? entry*(1 - pct/100) : 0;
+function pbSet(v){ PB = +v || 0; try{ localStorage.setItem('pb', String(PB)); }catch(e){} renderToday(); }
+function pbReady(){
+  return JR.list.filter(j => {
+    if (j.exit != null || j.dir !== 'S' || jrExpired(j)) return false;
+    const m = liveMark(j.sym), tg = pbTarget(j.entry, PB);
+    return m > 0 && tg > 0 && m <= tg;
+  });
+}
+function pbOpenHtml(){
+  return pbReady().map(j => `<div class="warnbox mt">${fmtT(t('pbHit'), {sym:j.sym, m:f2(liveMark(j.sym)), t:f2(pbTarget(j.entry, PB))})}</div>`).join('');
+}
+function pbWatch(){
+  for (const j of pbReady()){
+    const key = 'pb|' + j.id + '|' + PB;
+    if (FIRED.has(key)) continue;
+    FIRED.add(key);
+    notify(t('pbNote'), `${j.sym} · ${f2(liveMark(j.sym))}`);
+  }
+}
+setInterval(pbWatch, 15000);
+function pbHtml(go, e1, e2){
+  const btn = [0, 50, 60, 70].map(v => `<button data-pb="${v}" class="${PB === v ? 'on' : ''}">${v ? v + '%' : t('pbOff')}</button>`).join('');
+  const line = go && PB ? `<div class="kv"><span>${t('pbOne')}</span><b>${f2(pbTarget(e1, PB))}</b></div><div class="kv"><span>${t('pbTwo')}</span><b>${f2(pbTarget((e1 + e2)/2, PB))}</b></div>` : '';
+  return `<div class="card"><b>${t('pbH')}</b><div class="seg mt">${btn}</div>${line}<div class="note">${t('pbSub')}</div></div>`;
+}
+// nearest strike on the same expiry that is at least 2% of spot beyond the sold one
+function hgPick(sym){
+  const p = String(sym).split('-');
+  if (p.length !== 4 || !(S.spot > 0) || !S.tick) return null;
+  const ty = p[0], K = +p[2], need = ty === 'C' ? K + 0.02*S.spot : K - 0.02*S.spot;
+  let best = null;
+  for (const s in S.tick){
+    const q = s.split('-');
+    if (q.length !== 4 || q[0] !== ty || q[3] !== p[3]) continue;
+    const k2 = +q[2], x = S.tick[s];
+    if (ty === 'C' ? k2 < need : k2 > need) continue;
+    const ask = +((x.quotes || {}).best_ask) || +x.mark_price || 0;
+    if (ask > 0 && (!best || Math.abs(k2 - K) < Math.abs(best.k - K))) best = {sym:s, k:k2, ask, width:Math.abs(k2 - K)};
+  }
+  return best;
+}
+function hgCalc(sym, e1, e2, L){
+  const h = hgPick(sym);
+  if (!h) return null;
+  const sell = (e1 + e2)/2, net = sell - h.ask, lots = 2*L;
+  return Object.assign(h, {sell, net, lots, maxLoss:Math.max(0, h.width - net)*CS*lots});
+}
+function hgHtml(go, sym, e1, e2, L){
+  if (!go || !(e1 > 0)) return '';
+  const r = hgCalc(sym, e1, e2, L), fx = N('fx') || 90;
+  const body = !r ? `<div class="note">${t('hgNone')}</div>`
+    : `<div class="kv"><span>${t('hgBuy')}</span><b>${r.sym}</b></div><div class="kv"><span>${t('hgPrice')}</span><b>${f2(r.ask)}</b></div><div class="kv"><span>${t('hgLots')}</span><b>${r.lots}</b></div><div class="kv"><span>${t('hgNet')}</span><b class="${r.net > 0 ? 'pos' : 'neg'}">${f2(r.net)}</b></div><div class="kv"><span>${t('hgMax')}</span><b class="neg">₹${Math.round(r.maxLoss*fx)}</b></div>${r.net > 0 ? '' : `<div class="warnbox mt">${t('hgBad')}</div>`}<div class="note">${t('hgSub')}</div>`;
+  return `<details class="acc" style="margin:8px 0"${HG.open ? ' open' : ''} ontoggle="HG.open=this.open"><summary>${t('hgH')}</summary>${body}</details>`;
+}
+// ---- backtest extras ----
+// is a filter better than "no filter" per trade in BOTH the older and the newer half?
+function tsVerdict(base, row){
+  if (row.old.n < 15 || row.neu.n < 15) return 'few';
+  const better = k => row[k].net/row[k].n > base[k].net/base[k].n;
+  return better('old') && better('neu') ? 'both' : better('old') || better('neu') ? 'one' : 'no';
+}
+function tsSplit(tr, D){
+  const from = D.start + 86400, mid = (from + D.end)/2*1000;
+  return {old:btmSummary(tr.filter(x => x.entryMs < mid)), neu:btmSummary(tr.filter(x => x.entryMs >= mid))};
+}
+function tsExtra(D, P){
+  const f = fltCfg(), on = btmKeys(D.tf).filter(k => f[k]);
+  return {on,
+    otm:[2, 3, 4].map(o => Object.assign({o}, btmSummary(btmSim(D, on, Object.assign({}, P, {otm:o}))))),
+    book:[0, 50, 60, 70].map(b => Object.assign({b}, btmSummary(btmSim(D, on, Object.assign({}, P, {book:b/100})))))};
+}
+const tsMoney = v => `${v < 0 ? '−' : '+'}₹${Math.abs(v*(N('fx') || 90)).toFixed(0)}`;
+const tsCell = r => r.n ? `${r.wr}% · ${r.n} · ${tsMoney(r.net)}${r.n < 30 ? ' ⚠' : ''}` : '–';
+function tsHtml(ex){
+  if (!ex) return '';
+  const kv = (l, r) => `<div class="kv"><span>${l}</span><b class="${r.n ? cls(r.net) : 'mut'}">${tsCell(r)}</b></div>`;
+  const fl = ex.on.length ? ex.on.join('+') : t('flNone');
+  return `<div class="mt"><b>${t('tsOtm')}</b></div><div class="note">${fmtT(t('tsWith'), {f:fl})}</div>${ex.otm.map(r => kv(fmtT(t('tsAway'), {o:r.o}), r)).join('')}<div class="mt"><b>${t('tsBook')}</b></div>${ex.book.map(r => kv(r.b ? fmtT(t('tsAt'), {b:r.b}) : t('pbOff'), r)).join('')}`;
+}
+$('tdBody').addEventListener('click', ev => {
+  const b = ev.target && ev.target.closest && ev.target.closest('button[data-pb]');
+  if (b) pbSet(b.dataset.pb);
 });
 
 
